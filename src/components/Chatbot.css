@@ -1,24 +1,44 @@
-/* The only floating element, so it is the only one with a shadow. */
+/* A printed control floating on the page: ink border, an inset rule, the sheet shadow paper objects take. */
 .chat-launcher {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 60;
-    min-height: 52px;
-    padding: 0 24px;
-    border-radius: var(--r-sm);
-    background: var(--ink);
-    color: var(--sky);
-    font-weight: 600;
-    font-size: 0.95rem;
-    box-shadow: 0 10px 30px rgba(26, 27, 58, 0.2);
-    transition: translate 0.4s var(--ease), background-color 0.3s, color 0.3s;
+    right: var(--space-lg);
+    bottom: var(--space-lg);
+    z-index: var(--z-sticky);
+    min-height: 48px;
+    padding: 0 var(--space-lg);
+    border: var(--rule-hair) solid var(--color-ink);
+    border-radius: 2px;
+    background: var(--color-paper-hi);
+    color: var(--color-ink);
+    font-weight: 500;
+    font-size: var(--text-sm);
+    box-shadow: var(--shadow-sheet);
+    transition: background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), visibility 0s;
+}
+
+.chat-launcher::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border: var(--rule-hair) solid var(--color-mark);
+    border-radius: 1px;
+    opacity: 0.35;
+    pointer-events: none;
 }
 
 .chat-launcher:hover {
-    translate: 0 -3px;
-    background: var(--sun);
-    color: var(--on-sun);
+    background: var(--color-paper-2);
+}
+
+.chat-launcher:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.js .chat-launcher:not(.is-shown) {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
 }
 
 .chat {
@@ -26,7 +46,7 @@
     right: 20px;
     bottom: 84px;
     z-index: 60;
-    width: min(400px, calc(100vw - 40px));
+    width: min(400px, calc(100% - 40px));
     height: min(600px, calc(100svh - 120px));
     display: flex;
     flex-direction: column;
@@ -34,7 +54,7 @@
     background: var(--sky);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
-    box-shadow: 0 24px 60px rgba(26, 27, 58, 0.18);
+    box-shadow: var(--shadow-sheet);
 }
 
 .chat__head {
@@ -60,7 +80,7 @@
 
 .chat__close {
     min-height: 40px;
-    padding: 0 14px;
+    padding: 0 var(--space-md);
     border-radius: var(--r-sm);
     font-size: 0.85rem;
     font-weight: 600;
@@ -111,7 +131,7 @@
 
 .chat__typing {
     display: inline-flex;
-    gap: 5px;
+    gap: var(--space-2xs);
     padding: 16px;
 }
 
@@ -139,7 +159,7 @@
 .chat__suggest {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--space-xs);
     padding: 12px 24px;
     border-top: 1px solid var(--line);
 }
@@ -147,7 +167,7 @@
 .chat__chip {
     flex: none;
     min-height: 36px;
-    padding: 0 14px;
+    padding: 0 var(--space-md);
     border-radius: var(--r-sm);
     border: 1px solid var(--line);
     font-size: 0.82rem;
@@ -163,7 +183,9 @@
 }
 
 .chat__chip:disabled {
-    opacity: 0.5;
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: var(--color-paper-2);
 }
 
 .chat__form {
@@ -174,7 +196,7 @@
     display: block;
     font-size: 0.8rem;
     color: var(--muted);
-    margin-bottom: 6px;
+    margin-bottom: var(--space-xs);
 }
 
 .chat__row {
@@ -204,7 +226,9 @@
 }
 
 .chat__send:disabled {
-    opacity: 0.4;
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: var(--color-paper-3);
     transform: none;
 }
 

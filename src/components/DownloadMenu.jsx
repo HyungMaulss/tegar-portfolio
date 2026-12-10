@@ -35,7 +35,7 @@ export default function DownloadMenu({ className = '' }) {
 
     return (
         <div className={`dl ${className}`} ref={ref}>
-            <button type="button" className="btn btn--sun dl__btn" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
+            <button type="button" className="btn dl__btn" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
                 {t.nav.download}<Download />
             </button>
             <ul id={id} className="dl__menu" hidden={!open}>

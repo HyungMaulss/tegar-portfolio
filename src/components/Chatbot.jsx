@@ -26,8 +26,17 @@ export default function Chatbot() {
     const inputRef = useRef(null);
     const launcherRef = useRef(null);
     const timer = useRef(0);
+    // The launcher waits until the first screen has scrolled by, so it never sits on the portrait.
+    const [shown, setShown] = useState(false);
 
     useEffect(() => () => clearTimeout(timer.current), []);
+
+    useEffect(() => {
+        const onScroll = () => setShown(window.scrollY > window.innerHeight * 0.5);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
 
     useEffect(() => {
         listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
@@ -63,7 +72,8 @@ export default function Chatbot() {
             <button
                 ref={launcherRef}
                 type="button"
-                className={`chat-launcher ${open ? 'is-open' : ''}`}
+                className={`chat-launcher ${open ? 'is-open' : ''} ${shown || open ? 'is-shown' : ''}`}
+                tabIndex={shown || open ? 0 : -1}
                 aria-expanded={open}
                 aria-controls="chat-panel"
                 onClick={() => setOpen((o) => !o)}

@@ -169,7 +169,8 @@ const lightSlide = () => {
     eyebrow(s, t.projects.label);
     title(s, t.projects.title);
 
-    const [feat, ...rest] = t.projects.items;
+    // The slide holds the featured project and five rows; the site lists the rest.
+    const [feat, ...rest] = t.projects.items.slice(0, 6);
     sun(s, M, 1.95, 5.5, 4.95);
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 0.35, y: 2.25, w: 2.9, h: 0.36, rectRadius: 0.07, fill: { color: INK }, line: { color: INK, width: 0 } });
     text(s, `${t.projects.featured} · ${feat.type}`, { x: M + 0.35, y: 2.25, w: 2.9, h: 0.36, fontSize: 11, bold: true, color: BG, align: 'center', valign: 'middle' });

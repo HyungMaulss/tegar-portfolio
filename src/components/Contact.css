@@ -1,172 +1,123 @@
+/* One ink band with paper type: the page's close. Every colour swaps here, in this rule set. */
 .contact {
-    padding-bottom: 64px;
+    padding-block: var(--section-gap-s);
+    background: var(--color-ink);
+    color: var(--color-paper);
 }
 
-/* The one dark panel on the page: where the visitor is asked to act. */
-.contact__panel {
-    padding: clamp(36px, 6vw, 72px);
-    border-radius: 28px;
-    background: var(--panel);
-    color: var(--on-panel);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 40px;
-    align-items: flex-end;
-    justify-content: space-between;
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
+.contact h2,
+.contact dd,
+.contact .link {
+    color: var(--color-paper);
 }
 
-/* Decoration only: a Sun ring in the corner and a faded dot patch. */
-.contact__ring {
-    position: absolute;
-    z-index: -1;
-    right: -150px;
-    top: -190px;
-    width: 260px;
-    height: 260px;
-    border-radius: 50%;
-    border: 2.5px solid var(--ring);
-    outline: 2.5px solid var(--ring);
-    outline-offset: 28px;
-    opacity: 0.9;
-    pointer-events: none;
+.contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-2xl) var(--gap-columns);
+    align-items: end;
 }
 
-.contact__dots {
-    position: absolute;
-    z-index: -1;
-    left: 38%;
-    bottom: -20px;
-    width: 240px;
-    height: 150px;
-    background: radial-gradient(rgba(244, 246, 255, 0.34) 1.8px, transparent 1.8px) 0 0 / 20px 20px;
-    -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent);
-    mask-image: radial-gradient(closest-side, #000 35%, transparent);
-    pointer-events: none;
-}
-
-/* Portfolio download: one label, two format buttons. */
-.contact__deck {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--on-panel);
-}
-
-.contact__deck > span {
-    margin-right: auto;
-}
-
-.contact__format {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: var(--r-sm);
-    border: 1.5px solid var(--on-panel);
-    font-weight: 700;
-    text-decoration: none;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-}
-
-.contact__format:hover {
-    background: var(--sun);
-    border-color: var(--sun);
-    color: var(--on-sun);
-}
-
-.contact__main {
-    flex: 1 1 520px;
-    min-width: 0;
-}
-
-.contact__title {
-    margin-top: 14px;
-    font-family: var(--font-head);
-    font-size: clamp(34px, 4vw, 54px);
-    font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-}
-
-.contact__accent {
-    color: var(--sun);
-}
-
-.contact__body {
-    margin-top: 18px;
-    max-width: 44ch;
-    color: rgba(244, 246, 255, 0.78);
+.contact__answer {
+    margin-top: var(--space-md);
+    color: color-mix(in oklab, var(--color-paper) 80%, var(--color-ink));
 }
 
 .contact__email {
     display: inline-block;
-    margin-top: 22px;
-    padding: 6px 0;
-    font-size: clamp(20px, 2.2vw, 28px);
-    font-weight: 700;
-    text-underline-offset: 6px;
-    overflow-wrap: anywhere;
-    text-decoration-thickness: 1.5px;
-    transition: color 0.2s;
+    margin-top: var(--space-xl);
+    color: var(--color-paper);
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.6vw + 0.5rem, 2.75rem);
+    letter-spacing: var(--tracking-display);
+    line-height: 1.1;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+    transition: text-decoration-color var(--dur-short) var(--ease-out);
 }
 
 .contact__email:hover {
-    color: var(--sun);
-    text-decoration-thickness: 3px;
+    text-decoration-color: var(--color-accent);
 }
 
-.contact__side {
-    flex: 0 1 300px;
-    min-width: 0;
+.contact__email:focus-visible,
+.contact .link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.contact__actions {
+    margin-top: var(--space-xl);
     display: flex;
-    flex-direction: column;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
 }
 
-.contact__side .btn--sun:hover {
-    box-shadow: 4px 4px 0 #f4f6ff;
+/* Printed controls on ink: paper rules. */
+.contact .btn {
+    border-color: var(--color-paper);
+    color: var(--color-paper);
 }
 
-.contact__cv {
-    color: var(--on-panel);
-    border-color: var(--on-panel);
+.contact .btn::after {
+    border-color: var(--color-paper);
 }
 
-.contact__cv:hover {
-    box-shadow: 4px 4px 0 var(--sun);
+.contact .btn:hover {
+    background: color-mix(in oklab, var(--color-paper) 12%, transparent);
+}
+
+.contact .btn:focus-visible {
+    outline-color: var(--color-accent);
 }
 
 .contact__status {
-    min-height: 1.4em;
-    font-size: 14px;
-    color: rgba(244, 246, 255, 0.78);
+    min-height: 1lh;
+    margin-top: var(--space-sm);
+    color: color-mix(in oklab, var(--color-paper) 80%, var(--color-ink));
+    font-size: var(--text-sm);
 }
 
-.contact__links {
+.contact__facts {
+    margin: 0;
+    border-top: var(--rule-hair) solid var(--color-paper);
+}
+
+.contact__facts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 4fr);
+    gap: var(--space-md);
+    align-items: center;
+    padding-block: var(--space-2xs);
+    border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--color-paper) 22%, var(--color-ink));
+    min-height: 56px;
+}
+
+.contact__facts dt {
+    color: color-mix(in oklab, var(--color-paper) 72%, var(--color-ink));
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+.contact__facts dd {
+    margin: 0;
+}
+
+.contact__files {
     display: flex;
-    justify-content: space-between;
-    gap: 8px;
+    gap: var(--space-lg);
 }
 
-@media (max-width: 600px) {
-    .contact__panel {
-        padding: 28px 24px;
-        border-radius: 22px;
+@media (max-width: 60rem) {
+    .contact__grid {
+        grid-template-columns: minmax(0, 1fr);
     }
+}
 
-    .contact__title {
-        font-size: 32px;
-        line-height: 1.05;
-    }
-
-    .contact__side {
-        flex-basis: 100%;
+@media (max-width: 40rem) {
+    .contact__email {
+        font-size: var(--text-lg);
     }
 }

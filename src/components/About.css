@@ -1,74 +1,74 @@
-.about {
+/* Hallmark · component styles of the page stamped in src/index.css (Studio, Conversational FAQ, redesign: full) */
+/* Hallmark · dismissed 28a · the hero portrait is the LCP with fetchpriority high; the lazy index screenshots open below the fold */
+/* Split: the story on five columns, the facts on seven. */
+.about__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 48px 80px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-2xl) var(--gap-columns);
     align-items: start;
 }
 
+.about__statement {
+    margin-top: var(--space-lg);
+    max-width: 24ch;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
 .about__p {
-    margin-top: 24px;
+    margin-top: var(--space-md);
     max-width: 52ch;
+    color: var(--color-muted);
 }
 
-.about__p--muted {
-    margin-top: 14px;
-    color: var(--muted);
+/* Facts as rows: the name of the fact, then its value. */
+.facts {
+    margin: 0;
 }
 
-/* Toolbox: a quiet list, one row per group. */
-.toolbox {
-    padding-top: 6px;
+.facts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    gap: var(--space-xs) var(--gap-columns);
+    padding-block: var(--space-md);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.facts dt {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+.facts dd {
+    margin: 0;
+    color: var(--color-ink);
 }
 
 .toolbox__title {
-    font-family: var(--font-head);
-    font-size: 20px;
-    font-weight: 700;
+    margin-bottom: var(--space-md);
 }
 
-.toolbox__groups {
-    margin-top: 12px;
-}
-
-.toolbox__row {
-    display: grid;
-    grid-template-columns: 120px minmax(0, 1fr);
-    gap: 8px 20px;
-    align-items: baseline;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.toolbox__row:last-child {
-    border-bottom: 0;
-}
-
-.toolbox__group {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-.toolbox__chips {
+.tools {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--space-xs);
 }
 
-.toolbox__row:hover .chip {
-    border-color: var(--ink);
+.tools li {
+    padding: var(--space-2xs) var(--space-sm);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: 2px;
+    font-size: var(--text-sm);
+    font-weight: 500;
 }
 
-@media (max-width: 900px) {
-    .about {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .toolbox__row {
+@media (max-width: 60rem) {
+    .about__grid,
+    .facts > div {
         grid-template-columns: minmax(0, 1fr);
     }
 }

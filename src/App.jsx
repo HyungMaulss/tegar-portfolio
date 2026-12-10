@@ -4,6 +4,8 @@ import { MotionConfig } from 'framer-motion';
 import { LanguageProvider } from './context/LanguageContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Case from './components/Case';
+import Approach from './components/Approach';
 import About from './components/About';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
@@ -21,9 +23,11 @@ function HomePage() {
       <Navbar />
       <main id="main">
         <Hero />
-        <About />
+        <Case />
+        <Approach />
         <Experience />
         <Projects />
+        <About />
         <Contact />
       </main>
       <Footer />

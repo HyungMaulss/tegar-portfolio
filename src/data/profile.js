@@ -16,6 +16,15 @@ export const profile = {
 // Projects whose test code is readable in the CodeViewer (/code/:id).
 export const sourceIds = ['cypress', 'k6', 'playwright', 'selenium'];
 
+// Where each project lives outside this site. `shot` is a capture of the live product in /public/projects.
+export const projectLinks = {
+    ambang: { live: 'https://ambang.vercel.app', code: 'https://github.com/HyungMaulss/Ambang', shot: '/projects/ambang.jpg' },
+    erteku: { live: 'https://erteku.vercel.app', shot: '/projects/erteku.jpg' },
+    absensip: { live: 'https://absen-sip.vercel.app', shot: '/projects/absensip.jpg' },
+    'agent-mine': { code: 'https://github.com/HyungMaulss/Maul-s-Corp-AI-Agent-Office', shot: '/projects/maulscorp.jpg' },
+    cashflow: { shot: '/projects/cashflow.jpg' },
+};
+
 // Tool names are language-neutral. `match` lists extra experience/project tags that count as using the tool.
 export const skillGroups = [
     { key: 'testing', tools: [

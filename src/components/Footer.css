@@ -1,42 +1,38 @@
+/* The bottom padding keeps the links clear of the floating back-to-top and chat buttons. */
 .footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 24px;
-    padding-top: 20px;
-    /* room for the floating back-to-top and chat buttons */
-    padding-bottom: 100px;
-    /* Top rule aligned with the content, not the container padding. */
-    background: linear-gradient(var(--line), var(--line)) center top / calc(100% - 2 * var(--gutter)) 1px no-repeat;
-    font-size: 15px;
-    color: var(--muted);
+    padding-block: var(--space-2xl) var(--space-4xl);
 }
 
-.footer__brand {
-    display: flex;
+.footer__inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--space-md) var(--space-lg);
     align-items: center;
-    gap: 12px;
 }
 
-.footer__brand .logo {
-    width: 34px;
-    height: 21px;
-    color: var(--ink);
+.footer .logo {
+    width: 40px;
+    height: 25px;
+    color: var(--color-ink);
+}
+
+.footer__colophon {
+    max-width: 60ch;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
 }
 
 .footer__links {
     display: flex;
-    gap: 20px;
+    gap: var(--space-lg);
 }
 
-.footer__links .text-link {
-    font-size: 15px;
-    color: var(--ink);
+.footer__links .link {
+    font-size: var(--text-sm);
 }
 
-@media (max-width: 600px) {
-    .footer {
-        padding-bottom: 150px;
+@media (max-width: 40rem) {
+    .footer__inner {
+        grid-template-columns: minmax(0, 1fr);
     }
 }

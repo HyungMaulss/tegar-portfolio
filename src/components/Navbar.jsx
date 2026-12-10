@@ -7,10 +7,11 @@ import DownloadMenu from './DownloadMenu';
 import Logo from './Logo';
 import './Navbar.css';
 
+// In the order the sections appear on the page.
 const LINKS = [
-    ['about', 'about'],
     ['experience', 'experience'],
     ['projects', 'projects'],
+    ['about', 'about'],
     ['contact', 'contact'],
 ];
 
@@ -20,7 +21,7 @@ export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 8);
+        const onScroll = () => setScrolled(window.scrollY > 64);
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);

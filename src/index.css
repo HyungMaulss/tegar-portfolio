@@ -1,392 +1,135 @@
-/*
-  Follows the "Tegar Portfolio Redesign v3" canvas.
-  - Three tones: Sky (background), Ink (text; 78% muted, 22% lines), Sun (fills only, never text).
-  - Bricolage Grotesque for headings, Plus Jakarta Sans for body.
-  - Radius 10 / 16 / 20, no pills. Sun surfaces carry a 1.5px ink border.
-  - Dark theme keeps the same three tones, with ink and sky swapped; text on Sun stays ink.
-*/
+/* Hallmark · shape: Conversational FAQ (draw bd6705) · genre: editorial · theme: Studio (deal 3/3, seed portfolio-engineer-recruiters-experience-fa1b·1a20a375·2026-12-10·r0) · redesign: full · job: hire · draw: bd6705
+ * hero: Poster · nav: slab · footer: colophon block · imagery: the user's portrait, screenshots 5 (live products), the product built (the replayed Cypress run) · signature: the name set on its true metric guides, measured letter by letter under the pointer
+ * axes: light/roman-serif/warm · posture: full-palette (paper, ink, orange signal, cobalt field; four colours at the owner's request) · modes: light+dark · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, a long page of real content; each section is one question with one composition, and the index opens instead of listing everything at once */
+/* Hallmark · hero-review: fix · 4 findings · 3 resolved 1 partial (registration targets and second-line guides added; no clear-space box) */
+/* Hallmark · finish-review: subagent · 7 findings · 6 resolved 1 partial (the experience head stays plain: "Where have you worked?") · gap: none */
+/* Hallmark · owner's requests over the theme: four colours (a cobalt field beside Studio's one orange) and a frosted floating nav once the page scrolls */
+/* Hallmark · waive 80 · role="img" with an aria-label naming it a diagram of the three test gates · the owner asked for this Hairline figure of how Tegar tests a release */
+/* Hallmark · waive 71 · the index rows set each title on the same line as its numeral · the numeral and title read as one row label, the rows part by hairlines */
+/* Hallmark · reworded "Tegar Maulana." to "Tegar Maulana" · the trailing dot was decoration on the name */
+/* Hallmark · reworded "Where I have worked" to "Where has he worked?" · shape 06 heads each section with a question */
+/* Hallmark · reworded "Things I have tested and built" to "What else has he built?" · shape 06 heads each section with a question */
+/* Hallmark · reworded "I care about the part nobody notices, until it breaks." to "Who is Tegar?" · 38iii names the accented word; the line stays as the section's statement */
+/* Hallmark · reworded "Have a release coming up? Let's test it together." to "Have a release coming up?" · 38iii names the accented second line; it moves into the answer */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* The previous system's names, kept as aliases so the chat assistant, the code viewer and the toggles take the Studio tokens without a rewrite. */
 :root {
-  --sky: #f4f6ff;
-  --ink: #1a1b3a;
-  --sun: #ffc83d;
-  --on-sun: #1a1b3a;
-  --muted: rgba(26, 27, 58, 0.78);
-  --line: rgba(26, 27, 58, 0.22);
-  --line-2: rgba(26, 27, 58, 0.36);
-  --panel: #1a1b3a;
-  --on-panel: #f4f6ff;
-  /* Background decoration: visible, but text contrast never depends on it. */
-  --glow-sun: rgba(255, 200, 61, 0.5);
-  --glow-ink: rgba(26, 27, 58, 0.08);
-  --dot: rgba(26, 27, 58, 0.38);
-  /* Deeper Sun for thin rings: plain Sun almost vanishes on the light background. */
-  --ring: #e6a800;
-
-  --font-head: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
-  --font: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
-  --font-code: ui-monospace, 'Cascadia Code', Consolas, monospace;
-
-  --gutter: clamp(20px, 5vw, 40px);
-  --max: 1240px;
+  --sky: var(--color-paper);
+  --ink: var(--color-ink);
+  --sun: var(--color-accent);
+  --on-sun: var(--color-accent-ink);
+  --muted: var(--color-muted);
+  --line: var(--color-rule);
+  --line-2: var(--color-muted);
+  --panel: var(--color-ink);
+  --on-panel: var(--color-paper);
+  --r-sm: var(--radius-card);
+  --r-md: var(--radius-card);
+  --r-lg: var(--radius-card);
+  --ease: var(--ease-out);
+  --font: var(--font-body);
+  --font-head: var(--font-display);
+  --font-code: ui-monospace, "Cascadia Code", Consolas, monospace;
   --nav-h: 72px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --r-sm: 10px;
-  --r-md: 16px;
-  --r-lg: 20px;
-
-  color-scheme: light;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-:root[data-theme='dark'] {
-  --sky: #12132b;
-  --ink: #f4f6ff;
-  --muted: rgba(244, 246, 255, 0.8);
-  --line: rgba(244, 246, 255, 0.3);
-  --line-2: rgba(244, 246, 255, 0.44);
-  --panel: #23254f;
-  --on-panel: #f4f6ff;
-  --glow-sun: rgba(255, 200, 61, 0.2);
-  --glow-ink: rgba(120, 128, 220, 0.16);
-  --dot: rgba(244, 246, 255, 0.32);
-  --ring: #ffc83d;
-  color-scheme: dark;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--nav-h);
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  font-family: var(--font);
-  font-size: 18px;
-  line-height: 1.65;
-  color: var(--ink);
-  /* Soft pools of light down the page so long sections never sit on a flat fill. */
-  background:
-    radial-gradient(600px 520px at 4% 34%, var(--glow-ink), transparent 70%),
-    radial-gradient(560px 480px at 98% 52%, var(--glow-sun), transparent 70%),
-    radial-gradient(620px 520px at 2% 74%, var(--glow-sun), transparent 72%),
-    radial-gradient(600px 520px at 96% 92%, var(--glow-ink), transparent 70%),
-    var(--sky);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
-}
-
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
-ul,
-ol {
-  list-style: none;
-}
-
-a {
-  color: inherit;
-}
-
-button,
-input {
-  font: inherit;
-  color: inherit;
-}
-
-button {
-  background: none;
-  border: 0;
-}
-
-a[href],
-button,
-summary,
-label[for] {
-  cursor: pointer;
-}
-
-button:disabled {
-  cursor: not-allowed;
-}
-
-:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-::selection {
-  background: var(--sun);
-  color: var(--on-sun);
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+body { color: var(--color-ink-2); }
+h1, h2, h3, strong { color: var(--color-ink); }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { color: inherit; background: none; border: 0; }
+a[href], button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
 
 .skip-link {
-  position: absolute;
-  left: 16px;
-  top: -100px;
-  z-index: 200;
-  padding: 10px 16px;
-  border-radius: var(--r-sm);
-  background: var(--sun);
-  color: var(--on-sun);
-  font-weight: 700;
+  position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-tooltip);
+  padding: var(--space-xs) var(--space-md); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 500;
+}
+.skip-link:focus { top: var(--space-sm); }
+
+/* The generated proof ground: a dot grid under a fine grain, only behind the hero, nav and footer. */
+.proof {
+  background-color: var(--color-paper);
+  background-image: var(--grain), radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.4px);
+  background-size: 160px 160px, 24px 24px;
 }
 
-.skip-link:focus {
-  top: 12px;
+/* Crop marks: eight short ticks just off the corners of a printed piece. */
+.crop { position: relative; --l: 8px; --o: 12px; }
+.crop::before {
+  content: ""; position: absolute; inset: calc(-1 * var(--o)); pointer-events: none;
+  background:
+    linear-gradient(var(--color-mark), var(--color-mark)) 0 var(--o) / var(--l) 1px no-repeat,
+    linear-gradient(var(--color-mark), var(--color-mark)) var(--o) 0 / 1px var(--l) no-repeat,
+    linear-gradient(var(--color-mark), var(--color-mark)) 100% var(--o) / var(--l) 1px no-repeat,
+    linear-gradient(var(--color-mark), var(--color-mark)) calc(100% - var(--o)) 0 / 1px var(--l) no-repeat,
+    linear-gradient(var(--color-mark), var(--color-mark)) 0 calc(100% - var(--o)) / var(--l) 1px no-repeat,
+    linear-gradient(var(--color-mark), var(--color-mark)) var(--o) 100% / 1px var(--l) no-repeat,
+    linear-gradient(var(--color-mark), var(--color-mark)) 100% calc(100% - var(--o)) / var(--l) 1px no-repeat,
+    linear-gradient(var(--color-mark), var(--color-mark)) calc(100% - var(--o)) 100% / 1px var(--l) no-repeat;
 }
 
-.container {
-  width: 100%;
-  max-width: var(--max);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
+/* Sections: a question as the head, its answer under it. */
+.section { padding-block: var(--section-gap) 0; }
+/* Bands. The cobalt field takes paper type, every colour swapped in the same rule set; the tint keeps ink. */
+.section--band { margin-top: var(--section-gap); padding-block: var(--section-gap-s); background: var(--color-field); color: var(--color-on-field); }
+.section--band h2, .section--band h3, .section--band strong { color: var(--color-on-field); }
+.section--band .set { border-top-color: var(--color-on-field); }
+.section--tint { margin-top: var(--section-gap); padding-block: var(--section-gap-s); background: var(--color-field-2); color: var(--color-ink-2); }
+.q { max-width: 22ch; }
+.q-lead { margin-top: var(--space-md); }
+.set { border-top: var(--rule-hair) solid var(--color-ink); }
 
-.section {
-  position: relative;
-  padding-top: clamp(88px, 10vw, 136px);
-}
-
-/* A faded patch of dots beside each section heading, alternating sides. */
-.section::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: clamp(48px, 6vw, 88px);
-  right: 0;
-  width: 200px;
-  height: 140px;
-  background: radial-gradient(var(--dot) 1.8px, transparent 2px) 0 0 / 20px 20px;
-  -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent);
-  mask-image: radial-gradient(closest-side, #000 35%, transparent);
-  pointer-events: none;
-}
-
-.section:nth-of-type(even)::before {
-  right: auto;
-  left: 0;
-}
-
-/* Section heading: uppercase label + Bricolage title. */
-.eyebrow {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.h2 {
-  margin-top: 14px;
-  font-family: var(--font-head);
-  font-size: clamp(32px, 3.3vw, 46px);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-}
-
-/* Sun highlighter behind a word; it sweeps in when the word enters the viewport. */
-.hl {
-  background: linear-gradient(transparent 58%, var(--sun) 58%, var(--sun) 92%, transparent 92%) left / 0% 100% no-repeat;
-  padding: 0 6px;
-  color: inherit;
-  transition: background-size 0.9s var(--ease) 0.2s;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.hl.is-on {
-  background-size: 100% 100%;
-}
-
-/* Dark theme: once the Sun is behind the word, the word turns ink so it stays readable. */
-/* The Sun band covers only the lower part of the letters, so their tops sit on the dark background:
-   a white outline keeps the whole word readable. */
-:root[data-theme='dark'] .hl.is-on {
-  color: var(--on-sun);
-  /* text-shadow, not text-stroke: stroke also traces the overlapping contours inside heavy glyphs */
-  text-shadow:
-    -2px -2px 0 #f4f6ff, 0 -2px 0 #f4f6ff, 2px -2px 0 #f4f6ff, 2px 0 0 #f4f6ff,
-    2px 2px 0 #f4f6ff, 0 2px 0 #f4f6ff, -2px 2px 0 #f4f6ff, -2px 0 0 #f4f6ff;
-  transition: background-size 0.9s var(--ease) 0.2s, color 0.3s 0.5s;
-}
-
-/* Buttons: radius 10, 54px tall. Hover lifts with a hard ink shadow. */
+/* Printed controls: an ink border, a second rule inset inside it, crop marks that open on hover. */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  height: 54px;
-  padding: 0 24px;
-  border-radius: var(--r-sm);
-  border: 1.5px solid var(--ink);
-  font-size: 16px;
-  font-weight: 700;
-  text-decoration: none;
-  color: var(--ink);
-  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-ink); border-radius: 2px;
+  background: transparent; color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
+.btn::after { content: ""; position: absolute; inset: 2px; border: var(--rule-hair) solid var(--color-mark); border-radius: 1px; pointer-events: none; opacity: 0.35; }
+.btn:hover { background: var(--color-paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn--primary, .btn--ink { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover, .btn--ink:hover { background: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink)); }
+.btn svg { flex-shrink: 0; }
 
-.btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--ink);
+/* A typographic link: underline, orange on hover. */
+.link {
+  display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px;
+  color: var(--color-ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
 }
+.link:hover { text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-.btn:active {
-  transform: none;
-  box-shadow: none;
-}
+.logo__check { fill: currentColor; }
 
-.btn--ink {
-  background: var(--ink);
-  color: var(--sky);
-}
+/* Route fallback (code viewer chunk): one orange guide drawing across. */
+.route-loading { min-height: 60svh; display: grid; place-items: center; }
+.route-loading span { display: block; width: 200px; height: 1px; background: var(--color-accent); transform-origin: left; animation: guide-draw 1s var(--ease-out) infinite alternate; }
 
-.btn--ink:hover {
-  box-shadow: 4px 4px 0 var(--sun);
-}
-
-.btn--sun {
-  background: var(--sun);
-  color: var(--on-sun);
-  border-color: var(--on-sun);
-}
-
-.btn svg {
-  transition: transform 0.25s var(--ease);
-}
-
-.btn:hover svg {
-  transform: translateX(3px);
-}
-
-.text-link {
-  font-weight: 700;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1.5px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.text-link:hover {
-  text-decoration-thickness: 2.5px;
-}
-
-.chip {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--line-2);
-  font-size: 15px;
-  font-weight: 600;
-  transition: transform 0.2s var(--ease), background-color 0.2s;
-}
-
-.chip:hover {
-  transform: translateY(-2px);
-}
-
-.chip--sun {
-  background: var(--sun);
-  color: var(--on-sun);
-  border-color: transparent;
-}
-
-.logo__check {
-  fill: currentColor;
-}
-
-/* Route fallback (code viewer chunk): same Sun bar as the splash. */
-.route-loading {
-  min-height: 60vh;
-  display: grid;
-  place-items: center;
-}
-
-.route-loading span {
-  display: block;
-  width: 200px;
-  height: 6px;
-  border-radius: 3px;
-  background: linear-gradient(var(--sun), var(--sun)) left / 40% 100% no-repeat, var(--line);
-  animation: route-load 1s ease-in-out infinite alternate;
-}
-
-@keyframes route-load {
-  to { background-position: right; }
-}
-
-/* Floating back-to-top, stacked above the chat launcher. */
+/* Floating back-to-top, stacked above the chat launcher. Hidden only once the script runs. */
 .to-top {
-  position: fixed;
-  right: 20px;
-  bottom: 84px;
-  z-index: 55;
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--r-sm);
-  border: 1.5px solid var(--ink);
-  background: var(--sky);
-  color: var(--ink);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(12px);
-  transition: opacity 0.3s, transform 0.3s var(--ease), visibility 0.3s, box-shadow 0.25s var(--ease);
+  position: fixed; right: var(--space-lg); bottom: 88px; z-index: var(--z-sticky);
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border: var(--rule-hair) solid var(--color-ink); border-radius: 2px; background: var(--color-paper); color: var(--color-ink);
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), visibility 0s;
 }
+.js .to-top:not(.is-on) { opacity: 0; visibility: hidden; transform: translateY(8px); }
+.to-top:hover { background: var(--color-paper-2); }
+.to-top:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
-.to-top.is-on {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-}
-
-.to-top:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--sun);
-}
-
-.to-top:hover svg {
-  transform: translateY(-2px);
-}
-
-.to-top svg {
-  transition: transform 0.25s var(--ease);
-}
+/* The one motion the theme allows: a construction guide draws in along its length, once. */
+@keyframes guide-draw { from { transform: scaleX(0); } }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  html { scroll-behavior: auto; }
+  .route-loading span { animation: none; }
 }
