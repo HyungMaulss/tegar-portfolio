@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { LanguageProvider } from './context/LanguageContext';
@@ -11,11 +11,14 @@ import Projects from './components/Projects';
 import About from './components/About';
 import Contact from './components/Contact';
 import BackToTop from './components/BackToTop';
+import { hover } from './lib/hover';
 
 const CodeViewer = lazy(() => import('./components/CodeViewer'));
 const Chatbot = lazy(() => import('./components/Chatbot'));
 
 function HomePage() {
+  const peek = useRef(null);
+  useEffect(() => hover(peek.current), []);
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -32,6 +35,7 @@ function HomePage() {
         <Line />
       </div>
       <BackToTop />
+      <span ref={peek} className="peek" aria-hidden="true" />
     </>
   );
 }

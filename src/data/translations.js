@@ -206,6 +206,10 @@ export const translations = {
         site: {
             status: 'Open to QA roles in Jakarta',
             intro: 'Quality Assurance Engineer in Jakarta.',
+            work: 'Work experience',
+            projects: 'Selected projects',
+            usedIn: 'Used in',
+            unused: 'Part of my daily toolbox. No single job or project on this page lists it.',
             approach: 'How I test a release',
             approachLead: 'A release comes in tangled. Three rounds later it runs straight.',
             gates: [
@@ -490,6 +494,10 @@ export const translations = {
         site: {
             status: 'Terbuka untuk posisi QA di Jakarta',
             intro: 'Quality Assurance Engineer di Jakarta.',
+            work: 'Pengalaman kerja',
+            projects: 'Proyek pilihan',
+            usedIn: 'Dipakai di',
+            unused: 'Bagian dari perkakas harian saya. Tidak ada satu pekerjaan atau proyek di halaman ini yang mencantumkannya.',
             approach: 'Cara saya menguji sebuah rilis',
             approachLead: 'Rilis datang masih kusut. Setelah tiga putaran, jalannya lurus.',
             gates: [

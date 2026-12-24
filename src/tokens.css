@@ -14,9 +14,10 @@
   --color-ink: var(--navy); --color-ink-2: color-mix(in oklab, var(--navy) 84%, var(--white)); --color-muted: color-mix(in oklab, var(--navy) 70%, var(--white));
   --color-rule: color-mix(in oklab, var(--navy) 13%, var(--white));
   --color-accent: var(--orange); --color-accent-ink: var(--navy); --color-focus: var(--navy);
+  --color-close: var(--navy);
   --color-field: var(--sky-blue); --color-on-field: color-mix(in oklab, var(--navy) 90%, var(--sky-blue));
   --font-display: "Onest", ui-sans-serif, system-ui, sans-serif; --font-body: "Onest", ui-sans-serif, system-ui, sans-serif;
-  --radius-card: 22px; --radius-ctl: 14px;
+  --radius-card: 16px; --radius-ctl: 10px;
   --shadow-sheet: 0 12px 40px -16px color-mix(in oklab, var(--color-ink) 34%, transparent);
 }
 :root[data-theme="dark"] {
@@ -26,6 +27,7 @@
   --color-ink: var(--white); --color-ink-2: color-mix(in oklab, var(--white) 86%, var(--navy)); --color-muted: color-mix(in oklab, var(--white) 72%, var(--navy));
   --color-rule: color-mix(in oklab, var(--white) 16%, var(--navy));
   --color-focus: var(--white);
+  --color-close: color-mix(in oklab, var(--navy) 82%, var(--sky-blue));
   --color-field: color-mix(in oklab, var(--navy) 82%, var(--sky-blue)); --color-on-field: color-mix(in oklab, var(--white) 88%, var(--navy));
   --shadow-sheet: 0 12px 40px -16px color-mix(in oklab, var(--navy) 60%, black);
 }

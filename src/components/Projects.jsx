@@ -1,6 +1,7 @@
 import { useLanguage } from '../context/LanguageContext';
 import { projectLinks, sourceIds } from '../data/profile';
 import CodeLink from './CodeLink';
+import Letters from './Letters';
 import './Projects.css';
 
 // Finished products first (largest first), then the test suites, then coursework.
@@ -16,15 +17,20 @@ export default function Projects() {
     return (
         <section id="projects" className="section" aria-labelledby="projects-h">
             <div className="container over">
-                <h2 id="projects-h">{p.title}</h2>
+                <h2 id="projects-h" data-swell><Letters text={s.projects} /></h2>
 
                 <ul className="shots">
                     {PRODUCTS.map(find).map((item, i) => {
                         const { live, code, shot } = projectLinks[item.id];
+                        const to = live || code;
+                        const img = <img src={shot} alt="" width="1000" height="625" loading={i ? 'lazy' : undefined} />;
                         return (
                             <li key={item.id} className="shot">
                                 <div className="shot__img" data-line="shot">
-                                    <img src={shot} alt="" width="1000" height="625" loading={i ? 'lazy' : undefined} />
+                                    {/* The picture repeats the text link beside it, so only the pointer needs it. */}
+                                    {to
+                                        ? <a className="tilt" href={to} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" data-peek={live ? s.live : s.code}>{img}</a>
+                                        : <div className="tilt" data-peek={s.private}>{img}</div>}
                                 </div>
                                 <div className="shot__text">
                                     <h3>{item.title}</h3>
@@ -50,7 +56,7 @@ export default function Projects() {
                     <ul className="suites__list" data-line="suites">
                         {sourceIds.map(find).map((item) => (
                             <li key={item.id}>
-                                <CodeLink id={item.id} className="suite">
+                                <CodeLink id={item.id} className="suite fill">
                                     <strong>{item.title}</strong>
                                     <span>{item.desc}</span>
                                     <em>{s.readCode}</em>

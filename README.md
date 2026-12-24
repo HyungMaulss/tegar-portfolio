@@ -28,6 +28,7 @@ src/
   lib/
     chatbot.js       closed-domain intent matcher: answers are built only from the data above
     chatbot.test.js  intent + off-topic refusal tests
+    hover.js         every pointer effect: fills, tilt, swelling letters, the label on project pictures
     line.js          geometry of the one orange line that runs through the page (Line.jsx places and draws it)
     spread.js        the page change that spreads from the pressed control (theme, language, code pages)
   components/        one component + one CSS file per section (Logo.jsx is the traced brand logo)

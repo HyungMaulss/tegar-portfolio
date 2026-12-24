@@ -6,12 +6,17 @@
     min-height: 52px;
     padding: 0 22px;
     border-radius: var(--radius-ctl);
-    background: var(--color-ink);
-    color: var(--color-paper);
+    background: var(--sky-blue);
+    color: var(--navy);
     font-weight: 500;
     font-size: var(--text-sm);
     box-shadow: var(--shadow-sheet);
     transition: opacity var(--dur-short), transform var(--dur-short) var(--ease-out), visibility 0s;
+}
+
+.chat-launcher.fill {
+    --fill: var(--orange);
+    position: fixed;
 }
 
 .chat-launcher:hover {

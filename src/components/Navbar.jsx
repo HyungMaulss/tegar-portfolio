@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { ThemeToggle, LanguageSwitch } from './Toggles';
 import { Menu, Close } from './Icons';
@@ -41,6 +41,19 @@ export default function Navbar() {
         return () => document.removeEventListener('keydown', onKey);
     }, [open]);
 
+    // One orange line for the whole menu: it slides to the link under the pointer, then back to the current section.
+    const links = useRef(null), line = useRef(null);
+    const slide = (link) => {
+        if (link) Object.assign(line.current.style, { translate: `${link.offsetLeft}px`, width: `${link.offsetWidth}px` });
+        line.current.style.opacity = link ? 1 : 0;
+    };
+    const current = () => links.current.querySelector('[aria-current]');
+    useEffect(() => { // also runs when the font arrives or the window is resized, which move the links
+        const sized = new ResizeObserver(() => slide(current()));
+        sized.observe(links.current);
+        return () => sized.disconnect();
+    }, [here, t]);
+
     const close = () => setOpen(false);
 
     return (
@@ -51,10 +64,11 @@ export default function Navbar() {
                 </a>
 
                 <div id="nav-menu" className="nav__menu">
-                    <ul className="nav__links">
+                    <ul ref={links} className="nav__links" onPointerOver={(e) => e.pointerType === 'mouse' && slide(e.target.closest('a') || current())} onPointerLeave={() => slide(current())}>
                         {LINKS.map(([key, id]) => (
                             <li key={id}><a href={`#${id}`} className="nav__link" aria-current={here === id ? 'true' : undefined} onClick={close}>{t.nav[key]}</a></li>
                         ))}
+                        <li ref={line} className="nav__line" aria-hidden="true" />
                     </ul>
                     <div className="nav__tools">
                         <LanguageSwitch />

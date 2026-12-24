@@ -1,8 +1,9 @@
 import { useLanguage } from '../context/LanguageContext';
 import { profile } from '../data/profile';
+import Letters from './Letters';
 import './Hero.css';
 
-// The greeting on a full sky field, Tegar standing on its edge, his signature across the picture.
+// Name, role and what he does, with Tegar standing on the edge of the sky and his signature across the picture.
 export default function Hero() {
     const { t } = useLanguage();
     const h = t.hero;
@@ -13,15 +14,17 @@ export default function Hero() {
             <section id="top" className="hero">
                 <div className="container hero__in">
                     <div className="hero__text over">
-                        <h1>{h.hello} <span>{profile.name}.</span></h1>
-                        <p className="hero__lead"><strong>{s.intro}</strong> {h.title.join(' ')}</p>
+                        <h1 data-swell><Letters text={profile.name} /></h1>
+                        <p className="hero__role">{h.role}</p>
+                        <p className="hero__lead">{h.title.join(' ')}</p>
                         <div className="hero__cta">
                             <a href="#projects" className="btn btn--ink">{h.ctaWork}</a>
                             <a href={profile.cv} download className="btn">{t.contact.cv}</a>
                         </div>
                         <p className="hero__status">{s.status}</p>
                     </div>
-                    <div className="hero__photo">
+                    {/* Pointing at the portrait has him sign it again. */}
+                    <div className="hero__photo" onPointerEnter={() => window.dispatchEvent(new Event('line:sign'))}>
                         <img src={profile.photo} alt={h.photoAlt} width="760" height="928" fetchPriority="high" />
                     </div>
                     <span className="hero__sign" data-line="sign" aria-hidden="true" />

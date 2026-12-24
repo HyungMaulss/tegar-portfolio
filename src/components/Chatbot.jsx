@@ -72,7 +72,7 @@ export default function Chatbot() {
             <button
                 ref={launcherRef}
                 type="button"
-                className={`chat-launcher ${open ? 'is-open' : ''} ${shown || open ? 'is-shown' : ''}`}
+                className={`chat-launcher fill ${open ? 'is-open' : ''} ${shown || open ? 'is-shown' : ''}`}
                 tabIndex={shown || open ? 0 : -1}
                 aria-expanded={open}
                 aria-controls="chat-panel"

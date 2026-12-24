@@ -23,15 +23,31 @@
 .skip-link:focus { top: var(--space-sm); }
 
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 54px; padding: 0 26px;
+  --fill: var(--color-ink);
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 54px; padding: 0 26px;
   border-radius: var(--radius-ctl); background: color-mix(in oklab, var(--color-paper-hi) 62%, transparent); color: var(--color-ink);
   font-weight: 500; line-height: 1.2; text-decoration: none; white-space: nowrap;
-  transition: background-color var(--dur-short), transform var(--dur-short) var(--ease-out);
+  transition: color 0.25s, transform var(--dur-short) var(--ease-out);
 }
-.btn:hover { background: var(--color-paper-hi); transform: translateY(-2px); }
-.btn:active { transform: translateY(0) scale(0.98); }
-.btn--ink { background: var(--color-ink); color: var(--color-paper); }
-.btn--ink:hover { background: color-mix(in oklab, var(--color-ink) 86%, var(--color-field)); }
+.btn--ink { --fill: var(--color-accent); background: var(--color-ink); color: var(--color-paper); }
+.btn:active { transform: scale(0.97); }
+
+/* Hover colour spreads from the point where the pointer came in and shrinks to where it leaves (lib/hover.js sets --x and --y). */
+.fill { position: relative; isolation: isolate; }
+.btn::before, .fill::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--fill); clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); transition: clip-path 0.6s var(--ease-out); }
+.fill:not(button, a)::before { border-radius: var(--radius-card); }
+@media (hover: hover) {
+  .btn:not(:disabled):hover::before, .fill:hover::before { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); }
+  .btn:not(:disabled):hover { color: var(--color-paper); }
+  .btn--ink:not(:disabled):hover { color: var(--navy); }
+}
+
+/* Display text: words rise when the heading arrives; letters swell under the pointer. */
+.letters__w { display: inline-block; white-space: nowrap; transition: transform 0.95s var(--ease-out), clip-path 0.95s var(--ease-out); }
+.letters__w > span { position: relative; top: 0; transition: font-weight 0.35s var(--ease-out), top 0.35s var(--ease-out); }
+.letters:not(.is-in) .letters__w, html:not(.is-open) .letters__w { transform: translateY(0.75em); clip-path: inset(-20% -20% 100%); }
+.letters.is-in .letters__w { clip-path: inset(-20%); }
+[data-i='1'] { transition-delay: 0.06s; } [data-i='2'] { transition-delay: 0.12s; } [data-i='3'] { transition-delay: 0.18s; } [data-i='4'] { transition-delay: 0.24s; } [data-i='5'] { transition-delay: 0.3s; } [data-i='6'] { transition-delay: 0.36s; } [data-i='7'] { transition-delay: 0.42s; } [data-i='8'] { transition-delay: 0.48s; } [data-i='9'] { transition-delay: 0.54s; }
 .btn:disabled { opacity: 0.55; transform: none; }
 
 /* Links carry a quiet rule; the orange line draws over it on hover, focus and for the current section. */
@@ -41,7 +57,7 @@
   background: linear-gradient(var(--color-accent), var(--color-accent)) 0 calc(50% + 0.78em) / var(--draw) 2.5px no-repeat, linear-gradient(var(--under, color-mix(in oklab, var(--color-ink) 26%, transparent)), var(--under, color-mix(in oklab, var(--color-ink) 26%, transparent))) 0 calc(50% + 0.78em) / 100% 1.5px no-repeat;
   transition: background-size 0.45s var(--ease-out);
 }
-.link:hover, .link:focus-visible, .nav__link:hover, .nav__link[aria-current] { --draw: 100%; }
+.link:hover, .link:focus-visible, .nav__link:focus-visible, .nav__link[aria-current] { --draw: 100%; }
 
 .route-loading { min-height: 60svh; display: grid; place-items: center; }
 .route-loading span { width: 160px; height: 4px; border-radius: 4px; background: var(--color-accent); transform-origin: left; animation: route-draw 0.9s var(--ease-out) infinite alternate; }
@@ -53,13 +69,14 @@
   transition: opacity var(--dur-short), transform var(--dur-short) var(--ease-out), visibility 0s;
 }
 .to-top:not(.is-on) { opacity: 0; visibility: hidden; transform: translateY(10px); }
-.to-top:hover { transform: translateY(-3px); }
+.to-top svg { transition: translate 0.35s var(--ease-out); }
+.to-top:hover svg { translate: 0 -4px; }
 
 /* The page waits for the scribble to become the signature, then comes in around it. */
-.nav, .hero__text > *, .hero__photo, .facts { transition: opacity 0.7s, transform 1s var(--ease-out); }
-html:not(.is-open) :is(.nav, .hero__text > *, .facts) { opacity: 0; transform: translateY(18px); }
+.nav, .hero__text > :not(h1), .hero__photo, .facts { transition: opacity 0.7s, transform 1s var(--ease-out); }
+html:not(.is-open) :is(.nav, .hero__text > :not(h1), .facts) { opacity: 0; transform: translateY(18px); }
 html:not(.is-open) .hero__photo { opacity: 0; transform: translateY(56px); }
-.is-open .hero__text > :nth-child(2) { transition-delay: 0.08s; } .is-open .hero__text > :nth-child(3) { transition-delay: 0.16s; } .is-open .hero__text > :nth-child(4) { transition-delay: 0.24s; }
+.is-open .hero__text > :nth-child(3) { transition-delay: 0.08s; } .is-open .hero__text > :nth-child(4) { transition-delay: 0.16s; } .is-open .hero__text > :nth-child(5) { transition-delay: 0.24s; }
 
 /* Theme and language spread over the page from the button that was pressed. */
 ::view-transition-old(root) { animation: none; }

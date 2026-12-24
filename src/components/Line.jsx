@@ -36,14 +36,16 @@ function plan(page, W) {
     }
 
     jobs.forEach((j, i) => {
-        p.push(...curl(lane, j.t + 16, wide ? 13 : 9));
-        if (i < jobs.length - 1) p.push([lane + (i % 2 ? 7 : -7), (j.t + 60 + jobs[i + 1].t) / 2]);
+        p.push(...curl(lane, j.t + 38, wide ? 13 : 9));
+        if (i < jobs.length - 1) p.push([lane + (i % 2 ? 7 : -7), (j.t + 90 + jobs[i + 1].t) / 2]);
     });
     const end = jobs.at(-1).b;
     if (wide) p.push([lane - 4, end - 20], [lane - 60, end + 70], [stage.l + stage.w * 0.14, test.t - 10], [stage.l + 34, (test.t + stage.t) / 2]);
     else p.push([lane - 2, end - 70], [L + 1, end + 40], ...sway(L, end + 130, stage.t - 20, 2));
 
+    const stageAt = p.length;
     p.push([stage.l - 13, stage.t + stage.h * 0.16], [stage.l - 11, stage.t + stage.h * 0.4], ...untangle(stage));
+    const stageEnd = p.length;
 
     if (wide) {
         const [a, b, , d] = shots, mid = (b.r + shots[2].l) / 2;
@@ -59,13 +61,21 @@ function plan(page, W) {
     if (wide) p.push([under.r + 54, under.b + 26], [under.r + 10, under.b + 62], [aside.l + aside.w * 0.27, aside.t - 34], [aside.l + aside.w * 0.18, aside.t + 40], ...curl(aside.l + aside.w * 0.18, aside.t + aside.h * 0.34, 30), [aside.l + aside.w * 0.22, aside.t + aside.h * 0.72], [aside.l + aside.w * 0.08, aside.b + 20], [mail.l - 30, close.t - 30]);
     else p.push([Math.min(R, under.r + 20), under.b + 16], [under.r - 30, under.b + 26], [L + 24, under.b + 28], ...sway(L, under.b + 80, aside.b, 2));
 
-    const mailAt = p.length;
     const k = Math.min(1, (R - 4 - mail.r) / 80); // the tick shrinks to the room a phone has
     p.push([mail.l - (wide ? 44 : 14), mail.t - 90], [mail.l - (wide ? 34 : 13), mail.t + 4], [mail.l + 6, mail.b + 6], [mail.l + mail.w / 2, mail.b + 2], [mail.r - 6, mail.b + 6]);
     if (k > 0.2) p.push([mail.r + 18 * k, mail.b + 6], [mail.r + 36 * k, mail.b + 20 * k], [mail.r + 48 * k, mail.b + 4], [mail.r + 78 * k, mail.b - 52 * k]);
 
-    const path = smooth(p, 5);
-    return { ...path, depth: depth(path.y), signed: Math.min(path.n - 1, smooth(p.slice(0, SIGN.length), 5).n), mail: smooth(p.slice(0, mailAt + 3), 5).n, width: wide ? 5.5 : 4 };
+    const path = smooth(p, 5), upTo = (k) => smooth(p.slice(0, k), 5).n;
+    const down = depth(path.y);
+    // What the line switches on as it gets there: each job at its loop, each test round when it has done its work.
+    const marks = all('job').map((el, i) => ({ el, at: indexAt(down, jobs[i].t + 40) }));
+    const from = upTo(stageAt), till = upTo(stageEnd);
+    all('step').forEach((el, i) => {
+        let at = from;
+        while (at < till && path.x[at] < stage.l + stage.w * [0.34, 0.62, 0.97][i]) at++;
+        marks.push({ el, at });
+    });
+    return { ...path, depth: down, marks, signed: Math.min(path.n - 1, upTo(SIGN.length)), width: wide ? 5.5 : 4 };
 }
 
 function run(canvas) {
@@ -73,7 +83,7 @@ function run(canvas) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ctx = canvas.getContext('2d');
     const scribble = document.querySelector('#splash path');
-    let line, W, H, top = 0, head = 0, raf = 0, then = 0, color = '', intro = null;
+    let line, W, H, top = 0, head = 0, raf = 0, then = 0, color = '', intro = null, signing = 0;
     let ox, oy, vx, vy, touched = 0;
     const mouse = { x: 0, y: 0, dx: 0, dy: 0, on: false };
 
@@ -145,18 +155,23 @@ function run(canvas) {
 
         ctx.clearRect(0, 0, W, H);
         ctx.beginPath();
-        for (let i = lo; i <= stop; i++) {
+        const pen = signing ? line.signed * ease(clamp((now - signing) / 1500)) : line.signed; // rewriting the signature
+        if (pen >= line.signed) signing = 0;
+        for (let i = lo, up = true; i <= stop; i++) {
+            if (i > pen && i < line.signed) { up = true; continue; }
             let x = line.x[i] + ox[i], y = line.y[i] + oy[i];
             if (intro && i >= intro.first && i - intro.first < intro.n) {
                 const k = i - intro.first, t = ease(clamp((now - intro.at - (k / intro.n) * 420) / 1050));
                 if (t < 1) { morphing = true; x += (intro.from[k][0] - x) * (1 - t); y += (intro.from[k][1] - y) * (1 - t); }
             }
-            if (i === lo) ctx.moveTo(x, y - top); else ctx.lineTo(x, y - top);
+            if (up) ctx.moveTo(x, y - top); else ctx.lineTo(x, y - top);
+            up = false;
         }
         ctx.lineWidth = line.width; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = color; ctx.stroke();
 
+        for (const m of line.marks) if (head >= m.at) m.el.classList.add('is-passed');
         if (intro && !morphing) { intro = null; canvas.classList.remove('is-above'); root.classList.add('is-done'); }
-        if (intro || touched || head < to) wake();
+        if (intro || signing || touched || head < to) wake();
     }
 
     const onMove = (e) => {
@@ -165,12 +180,20 @@ function run(canvas) {
         mouse.dx = Math.max(-26, Math.min(26, x - mouse.x)); mouse.dy = Math.max(-26, Math.min(26, y - mouse.y));
         Object.assign(mouse, { x, y, on: true }); touched = 1; wake();
     };
-    // Copying the address plucks the line under it.
-    const onPluck = () => {
-        if (reduced) return;
-        for (let i = line.mail; i < line.n; i++) vy[i] -= 11 * Math.sin(((i - line.mail) / (line.n - line.mail)) * Math.PI * 5);
+    // Something beside the line was touched: shake the part of it inside that box, across its own direction.
+    const onPluck = ({ detail: r }) => {
+        if (reduced || intro || !line) return;
+        const off = page.getBoundingClientRect().top, end = Math.min(line.n - 1, indexAt(line.depth, r.b - off + 60));
+        for (let i = Math.max(1, indexAt(line.depth, r.t - off)); i < end; i++) {
+            const x = line.x[i], y = line.y[i] + off;
+            if (x < r.l || x > r.r || y < r.t || y > r.b) continue;
+            const along = r.r - r.l > r.b - r.t ? (x - r.l) / (r.r - r.l) : (y - r.t) / (r.b - r.t);
+            const push = 1.7 * Math.sin(i * 0.17) * Math.sin(along * Math.PI); // still at both ends, like a string
+            vx[i] -= (line.y[i + 1] - line.y[i - 1]) * push; vy[i] += (line.x[i + 1] - line.x[i - 1]) * push;
+        }
         touched = 1; wake();
     };
+    const onSign = () => { if (!reduced && !intro && !signing) { signing = performance.now(); wake(); } };
     const onTheme = new MutationObserver(() => { paint(); wake(); });
     const onSize = new ResizeObserver(measure);
     let gone = false;
@@ -190,9 +213,10 @@ function run(canvas) {
     window.addEventListener('scroll', wake, { passive: true });
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('line:pluck', onPluck);
+    window.addEventListener('line:sign', onSign);
     return () => {
         gone = true; cancelAnimationFrame(raf); onTheme.disconnect(); onSize.disconnect();
-        window.removeEventListener('scroll', wake); window.removeEventListener('pointermove', onMove); window.removeEventListener('line:pluck', onPluck);
+        window.removeEventListener('scroll', wake); window.removeEventListener('pointermove', onMove); window.removeEventListener('line:pluck', onPluck); window.removeEventListener('line:sign', onSign);
     };
 }
 

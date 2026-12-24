@@ -3,7 +3,7 @@ html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 104px; scr
 body { margin: 0; overflow-x: clip; background: var(--color-paper); color: var(--color-ink-2); font: 400 var(--text-md)/1.62 var(--font-body); -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
 ::selection { background: color-mix(in oklab, var(--color-accent) 30%, transparent); color: var(--color-ink); }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: 6px; }
-h1, h2, h3 { margin: 0; color: var(--color-ink); font-family: var(--font-display); font-weight: 500; letter-spacing: -0.028em; line-height: 1.08; overflow-wrap: break-word; text-wrap: balance; }
+h1, h2, h3 { margin: 0; color: var(--color-ink); font-family: var(--font-display); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; overflow-wrap: break-word; text-wrap: balance; }
 h1 { font-size: var(--text-hero); line-height: 1.02; } h2 { font-size: var(--text-section); } h3 { font-size: var(--text-title); letter-spacing: -0.018em; line-height: 1.22; }
 p, ul, ol, dl, dd, figure { margin: 0; padding: 0; } ul, ol { list-style: none; }
 p { max-width: 62ch; text-wrap: pretty; }
@@ -17,6 +17,6 @@ button:disabled { cursor: not-allowed; }
 button, input { font: inherit; }
 img { display: block; max-width: 100%; height: auto; } svg { display: block; }
 [hidden] { display: none !important; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; }
 @media (max-width: 959px) { :root { --gutter: 24px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; } }

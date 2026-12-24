@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { profile } from '../data/profile';
+import { pluck } from '../lib/hover';
+import Letters from './Letters';
 import './Contact.css';
 
 // The close, back on the sky field: the line underlines the address and ends in a tick.
@@ -10,11 +12,14 @@ export default function Contact() {
     const n = t.nav;
     const [status, setStatus] = useState('idle'); // idle | copied | failed
 
+    const mail = useRef(null);
+    const shake = () => { const r = mail.current.getBoundingClientRect(); pluck(r.left - 20, r.top + r.height / 2, r.right + 90, r.bottom + 30); };
+
     const copy = async () => {
         try {
             await navigator.clipboard.writeText(profile.email);
             setStatus('copied');
-            window.dispatchEvent(new Event('line:pluck'));
+            shake();
         } catch {
             setStatus('failed');
         }
@@ -30,9 +35,9 @@ export default function Contact() {
     return (
         <footer id="contact" className="contact" aria-labelledby="contact-h">
             <div className="container over">
-                <h2 id="contact-h" data-line="close">{c.title.join(' ')}</h2>
+                <h2 id="contact-h" data-line="close" data-swell><Letters text={c.title.join(' ')} /></h2>
                 <p className="lead">{c.body}</p>
-                <p className="contact__mail"><a href={`mailto:${profile.email}`} data-line="mail">{profile.email}</a></p>
+                <p className="contact__mail"><a ref={mail} href={`mailto:${profile.email}`} data-line="mail" data-swell onPointerEnter={shake}><Letters text={profile.email} /></a></p>
                 <div className="contact__actions">
                     <button type="button" className="btn btn--ink" onClick={copy}>{status === 'copied' ? c.copied : c.copy}</button>
                     <a href={profile.cv} download className="btn">{c.cv}</a>
