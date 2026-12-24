@@ -13,11 +13,31 @@
 .container { width: 100%; max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-top: var(--section-gap); }
 
-/* Layers: grounds and the portrait, then the line, then everything to read or press. */
 .page { position: relative; }
-.line { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; }
-.line.is-above { z-index: 1001; }
-.over { position: relative; z-index: 2; }
+
+/* The inspection frame: four corners that take the shape of what is being checked (lib/frame.js). */
+.corners { --mark: var(--color-ink); }
+.corners i { position: absolute; width: 20px; height: 20px; border: 0 solid var(--mark); transition: border-color 0.2s; }
+.corners i:nth-of-type(1) { left: 0; top: 0; border-width: 3px 0 0 3px; border-top-left-radius: 8px; } .corners i:nth-of-type(2) { right: 0; top: 0; border-width: 3px 3px 0 0; border-top-right-radius: 8px; }
+.corners i:nth-of-type(3) { left: 0; bottom: 0; border-width: 0 0 3px 3px; border-bottom-left-radius: 8px; } .corners i:nth-of-type(4) { right: 0; bottom: 0; border-width: 0 3px 3px 0; border-bottom-right-radius: 8px; }
+.corners b { position: absolute; left: 0; top: calc(100% + 8px); padding: 7px 12px; border-radius: 8px; background: var(--mark); color: var(--navy); font-weight: 500; font-size: var(--text-sm); line-height: 1.2; white-space: nowrap; opacity: 0; translate: 0 -6px; transition: opacity 0.2s, translate 0.4s var(--ease-out), background-color 0.2s; }
+.corners[data-state='ok'] { --mark: var(--green); } .corners[data-state='bug'] { --mark: var(--orange); }
+.frame { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity 0.25s; }
+.frame[data-side='right'] b { left: calc(100% + 10px); top: 0; } .frame[data-side='in'] b { left: 24px; top: auto; bottom: 24px; }
+.frame.is-on { opacity: 1; } .frame.has-label b { opacity: 1; translate: 0; }
+.frame[data-state='look']::before { content: ""; position: absolute; inset: 0 4px; background: linear-gradient(transparent, color-mix(in oklab, var(--green) 34%, transparent)) 0 0 / 100% 44% no-repeat; border-radius: 6px; animation: scan 0.6s 0.15s cubic-bezier(0.5, 0, 0.3, 1) both; }
+@keyframes scan { from { background-position: 0 -80%; opacity: 1; } to { background-position: 0 180%; opacity: 0; } }
+
+/* A test result: an empty ring until its parent has one. */
+.tick { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--color-muted); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.tick circle { transition: fill 0.25s, stroke 0.25s; }
+.tick path { stroke: var(--white); stroke-width: 2.6; opacity: 0; } .tick__ok { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.4s 0.1s ease-out; }
+:is([data-state='ok'], .is-ok) > .tick circle, :is([data-state='ok'], .is-ok) > :is(a, .note__head) > .tick circle { fill: var(--green); stroke: var(--green); }
+:is([data-state='ok'], .is-ok) > .tick .tick__ok, :is([data-state='ok'], .is-ok) > :is(a, .note__head) > .tick .tick__ok { opacity: 1; stroke-dashoffset: 0; }
+[data-state='bug'] > .tick circle, [data-state='bug'] > .note__head > .tick circle { fill: var(--orange); stroke: var(--orange); }
+[data-state='bug'] > .tick .tick__bug, [data-state='bug'] > .note__head > .tick .tick__bug { stroke: var(--navy); opacity: 1; }
+[data-state='look'] > .tick circle { stroke: var(--color-ink); stroke-dasharray: 42 18; animation: turn 0.8s linear infinite; transform-origin: center; }
+@keyframes turn { to { rotate: 360deg; } }
 
 .skip-link { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-tooltip); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-ctl); background: var(--color-ink); color: var(--color-paper); }
 .skip-link:focus { top: var(--space-sm); }
@@ -42,15 +62,12 @@
   .btn--ink:not(:disabled):hover { color: var(--navy); }
 }
 
-/* Display text: words rise when the heading arrives; letters swell under the pointer. */
-.letters__w { display: inline-block; white-space: nowrap; transition: transform 0.95s var(--ease-out), clip-path 0.95s var(--ease-out); }
-.letters__w > span { position: relative; top: 0; transition: font-weight 0.35s var(--ease-out), top 0.35s var(--ease-out); }
-.letters:not(.is-in) .letters__w, html:not(.is-open) .letters__w { transform: translateY(0.75em); clip-path: inset(-20% -20% 100%); }
-.letters.is-in .letters__w { clip-path: inset(-20%); }
-[data-i='1'] { transition-delay: 0.06s; } [data-i='2'] { transition-delay: 0.12s; } [data-i='3'] { transition-delay: 0.18s; } [data-i='4'] { transition-delay: 0.24s; } [data-i='5'] { transition-delay: 0.3s; } [data-i='6'] { transition-delay: 0.36s; } [data-i='7'] { transition-delay: 0.42s; } [data-i='8'] { transition-delay: 0.48s; } [data-i='9'] { transition-delay: 0.54s; }
+/* Display text: words rise when the heading arrives. */
+.rise > span { display: inline-block; transition: transform 0.9s var(--ease-out), clip-path 0.9s var(--ease-out); transition-delay: calc(min(var(--i), 9) * 0.06s); }
+.rise:not(.is-in) > span { transform: translateY(0.75em); clip-path: inset(-20% -20% 100%); } .rise.is-in > span { clip-path: inset(-20%); }
 .btn:disabled { opacity: 0.55; transform: none; }
 
-/* Links carry a quiet rule; the orange line draws over it on hover, focus and for the current section. */
+/* Links carry a quiet rule; a green one draws over it on hover, focus and for the current section. */
 .link, .nav__link {
   --draw: 0%;
   display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink); font-weight: 500; text-decoration: none;
@@ -72,11 +89,9 @@
 .to-top svg { transition: translate 0.35s var(--ease-out); }
 .to-top:hover svg { translate: 0 -4px; }
 
-/* The page waits for the scribble to become the signature, then comes in around it. */
-.nav, .hero__text > :not(h1), .hero__photo, .facts { transition: opacity 0.7s, transform 1s var(--ease-out); }
-html:not(.is-open) :is(.nav, .hero__text > :not(h1), .facts) { opacity: 0; transform: translateY(18px); }
-html:not(.is-open) .hero__photo { opacity: 0; transform: translateY(56px); }
-.is-open .hero__text > :nth-child(3) { transition-delay: 0.08s; } .is-open .hero__text > :nth-child(4) { transition-delay: 0.16s; } .is-open .hero__text > :nth-child(5) { transition-delay: 0.24s; }
+/* The page comes in behind the splash. */
+.nav, .hero__in > *, .facts { transition: opacity 0.45s; }
+html:not(.is-open) :is(.nav, .hero__in > *, .facts) { opacity: 0; }
 
 /* Theme and language spread over the page from the button that was pressed. */
 ::view-transition-old(root) { animation: none; }

@@ -6,7 +6,7 @@
     min-height: 52px;
     padding: 0 22px;
     border-radius: var(--radius-ctl);
-    background: var(--sky-blue);
+    background: color-mix(in oklab, var(--green) 24%, var(--white));
     color: var(--navy);
     font-weight: 500;
     font-size: var(--text-sm);
@@ -15,7 +15,7 @@
 }
 
 .chat-launcher.fill {
-    --fill: var(--orange);
+    --fill: var(--green);
     position: fixed;
 }
 

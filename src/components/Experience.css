@@ -1,11 +1,11 @@
 .work__grid { display: grid; grid-template-columns: 3.4fr 8.6fr; gap: var(--space-xl); }
 .work h2 { align-self: start; position: sticky; top: 120px; max-width: 9ch; }
-.jobs { padding-bottom: var(--space-xl); }
-.job { --fill: var(--color-paper-2); display: grid; grid-template-columns: 132px 1fr; gap: 0 28px; padding: 30px 20px 34px 84px; }
-.job.fill::before { left: 60px; }
-/* The line draws each rule as it ties the loop. */
-.job::after { content: ""; position: absolute; left: 60px; right: 0; top: 0; height: 1px; background: var(--color-rule); transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease-out); }
-.job.is-passed::after { transform: none; }
+.job { position: relative; display: grid; grid-template-columns: 132px 1fr; gap: 0 28px; padding: 28px 24px 34px 68px; }
+.job > .tick { position: absolute; z-index: 1; left: 22px; top: 33px; background: var(--color-paper); border-radius: 50%; }
+.job::before, .job::after { content: ""; position: absolute; left: 32px; top: 44px; width: 2px; height: 100%; background: var(--color-rule); }
+.job::after { background: var(--color-accent); transform: scaleY(0); transform-origin: top; transition: transform 0.9s 0.15s var(--ease-out); }
+.job.is-ok::after { transform: none; }
+.job:last-child::before, .job:last-child::after { height: 0; }
 .job__when { padding-top: 5px; color: var(--color-muted); font-size: var(--text-sm); line-height: 1.5; }
 .job__when span { display: block; }
 .job h3 { transition: translate 0.5s var(--ease-out); }
@@ -14,14 +14,14 @@
 .job__summary { max-width: 50ch; margin-top: 12px; }
 .job__tags { width: fit-content; margin-top: 10px; padding-bottom: 3px; color: var(--color-muted); font-size: var(--text-sm); background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0 2.5px no-repeat; transition: background-size 0.6s var(--ease-out), color var(--dur-short); }
 @media (hover: hover) {
-  .job:hover h3 { translate: 8px 0; }
+  .job:hover h3 { translate: 6px 0; }
   .job:hover .job__tags { background-size: 100% 2.5px; color: var(--color-ink); }
 }
 @media (max-width: 959px) {
   .work__grid { display: block; }
-  .work h2 { position: static; margin-bottom: 72px; }
-  .job { grid-template-columns: 1fr; padding: 26px 0 30px 44px; }
-  .job::after { left: 44px; }
+  .work h2 { position: static; margin-bottom: 24px; }
+  .job { grid-template-columns: 1fr; padding: 22px 12px 26px 44px; }
+  .job > .tick { left: 8px; top: 25px; } .job::before, .job::after { left: 18px; top: 36px; }
   .job__when { padding: 0 0 4px; }
   .job__when span { display: inline; } .job__when span::before { content: ", "; }
 }

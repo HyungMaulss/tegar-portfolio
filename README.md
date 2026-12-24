@@ -4,7 +4,7 @@
 
 My portfolio as a Quality Assurance Engineer: experience, projects, and readable samples of my Cypress, Playwright, Selenium and K6 test suites with a replayed run.
 
-React 19 + Vite. Three-tone palette from the logo, light/dark theme, EN/ID copy, a portfolio-only chat assistant, and a code viewer for the test framework samples.
+React 19 + Vite. The page opens with bugs in it, tests itself, and fixes them. Four colour tones (green means passed, orange means found), light/dark theme, EN/ID copy, a portfolio-only chat assistant, and a code viewer for the test framework samples.
 
 ## Scripts
 
@@ -12,7 +12,7 @@ React 19 + Vite. Three-tone palette from the logo, light/dark theme, EN/ID copy,
 | --- | --- |
 | `npm run dev` | Start the dev server |
 | `npm run build` | Production build into `dist/` |
-| `npm test` | Chatbot intent tests (Node built-in test runner, no extra deps) |
+| `npm test` | Chatbot intents and the page's own checks (Node built-in test runner, no extra deps) |
 | `npm run lint` | ESLint |
 | `npm run resume` | Rebuild `public/Tegar-Maulana-Portfolio.pptx` (7 slides, Morph transitions) from `src/data/`. Run it after changing portfolio content |
 | `npm run resume:pdf` | Export that deck to `public/Tegar-Maulana-Portfolio.pdf` (Windows with PowerPoint installed). Run it after `npm run resume` |
@@ -28,8 +28,9 @@ src/
   lib/
     chatbot.js       closed-domain intent matcher: answers are built only from the data above
     chatbot.test.js  intent + off-topic refusal tests
-    hover.js         every pointer effect: fills, tilt, swelling letters, the label on project pictures
-    line.js          geometry of the one orange line that runs through the page (Line.jsx places and draws it)
+    checks.js        the tests the page runs on itself: contrast, tilt, blur, spelling (+ checks.test.js)
+    frame.js         the inspection frame that follows the opening test, the reader and the pointer
+    hover.js         tells button fills where the pointer came in
     spread.js        the page change that spreads from the pressed control (theme, language, code pages)
   components/        one component + one CSS file per section (Logo.jsx is the traced brand logo)
   context/           language provider (persists choice in localStorage)

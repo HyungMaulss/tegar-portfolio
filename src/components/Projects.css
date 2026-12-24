@@ -3,19 +3,15 @@
 .shot:first-child .shot__img { order: 2; }
 .shot:first-child h3 { font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.5rem); }
 .shot { transition: opacity 0.4s; }
-.shot__img { perspective: 1100px; }
-.tilt { display: block; overflow: hidden; border-radius: var(--radius-card); background: var(--color-paper-2); box-shadow: 0 0 0 1px var(--color-rule); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.5s var(--ease-out), box-shadow 0.5s; }
-.tilt img { width: 100%; transition: transform 0.9s var(--ease-out); }
+.shot__pic { display: block; overflow: hidden; border-radius: var(--radius-card); background: var(--color-paper-2); box-shadow: 0 0 0 1px var(--color-rule); transition: box-shadow 0.5s; }
+.shot__pic img { width: 100%; transition: transform 0.9s var(--ease-out); }
 .shot h3 { width: fit-content; padding-bottom: 4px; background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0 3px no-repeat; transition: background-size 0.6s var(--ease-out); }
 @media (hover: hover) {
-  .shot:hover .tilt img { transform: scale(1.045); }
-  .shot:hover .tilt { box-shadow: 0 0 0 1px var(--color-rule), 0 30px 50px -30px color-mix(in oklab, var(--navy) 60%, transparent); }
+  .shot:hover .shot__pic img { transform: scale(1.045); }
+  .shot:hover .shot__pic { box-shadow: 0 0 0 1px var(--color-rule), 0 30px 50px -30px color-mix(in oklab, var(--navy) 60%, transparent); }
   .shot:hover h3 { background-size: 100% 3px; }
-  .shots:has(.tilt:hover) .shot:not(:hover) { opacity: 0.5; } /* the others step back while one picture is held */
+  .shots:has(.shot__pic:hover) .shot:not(:hover) { opacity: 0.5; } /* the others step back while one picture is held */
 }
-/* What a click on the picture does, trailing the pointer (lib/hover.js). */
-.peek { position: fixed; left: 0; top: 0; z-index: var(--z-tooltip); padding: 11px 18px; margin: 18px 0 0 18px; border-radius: var(--radius-ctl); background: var(--orange); color: var(--navy); font-weight: 500; font-size: var(--text-sm); line-height: 1.2; white-space: nowrap; pointer-events: none; scale: 0; transform-origin: 0 0; transition: scale 0.3s var(--ease-out); }
-.peek.is-on { scale: 1; transition: scale 0.4s var(--ease-out), translate 0.35s var(--ease-out); }
 .shot__text { margin-top: 22px; }
 .shot:first-child .shot__text { margin: 0; }
 .shot__text p { margin-top: 8px; max-width: 46ch; }

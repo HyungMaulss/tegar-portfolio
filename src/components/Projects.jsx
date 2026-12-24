@@ -1,7 +1,7 @@
 import { useLanguage } from '../context/LanguageContext';
 import { projectLinks, sourceIds } from '../data/profile';
 import CodeLink from './CodeLink';
-import Letters from './Letters';
+import Rise from './Rise';
 import './Projects.css';
 
 // Finished products first (largest first), then the test suites, then coursework.
@@ -16,8 +16,8 @@ export default function Projects() {
 
     return (
         <section id="projects" className="section" aria-labelledby="projects-h">
-            <div className="container over">
-                <h2 id="projects-h" data-swell><Letters text={s.projects} /></h2>
+            <div className="container">
+                <h2 id="projects-h"><Rise text={s.projects} /></h2>
 
                 <ul className="shots">
                     {PRODUCTS.map(find).map((item, i) => {
@@ -26,11 +26,11 @@ export default function Projects() {
                         const img = <img src={shot} alt="" width="1000" height="625" loading={i ? 'lazy' : undefined} />;
                         return (
                             <li key={item.id} className="shot">
-                                <div className="shot__img" data-line="shot">
+                                <div className="shot__img">
                                     {/* The picture repeats the text link beside it, so only the pointer needs it. */}
                                     {to
-                                        ? <a className="tilt" href={to} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" data-peek={live ? s.live : s.code}>{img}</a>
-                                        : <div className="tilt" data-peek={s.private}>{img}</div>}
+                                        ? <a className="shot__pic" href={to} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" data-check={live ? s.live : s.code} data-side="in">{img}</a>
+                                        : <div className="shot__pic" data-check={s.private} data-side="in">{img}</div>}
                                 </div>
                                 <div className="shot__text">
                                     <h3>{item.title}</h3>
@@ -53,9 +53,9 @@ export default function Projects() {
                         <h3>{s.suites}</h3>
                         <p>{p.note}</p>
                     </div>
-                    <ul className="suites__list" data-line="suites">
+                    <ul className="suites__list">
                         {sourceIds.map(find).map((item) => (
-                            <li key={item.id}>
+                            <li key={item.id} data-point="" data-pad="6">
                                 <CodeLink id={item.id} className="suite fill">
                                     <strong>{item.title}</strong>
                                     <span>{item.desc}</span>

@@ -1,13 +1,15 @@
-/* The close is navy, with the light tones on it. In the dark theme it is the lighter field instead. */
+/* The close is navy with the light tones on it. In the dark theme it is the lighter field instead. */
 .contact { margin-top: var(--section-gap); padding: clamp(96px, 10vw, 148px) 0 var(--space-xl); background: var(--color-close); color: var(--color-ink-2); border-radius: 28px 28px 0 0; }
-:root:not([data-theme='dark']) .contact { --color-ink: var(--white); --color-ink-2: color-mix(in oklab, var(--white) 86%, var(--navy)); --color-paper: var(--navy); --color-paper-hi: color-mix(in oklab, var(--navy) 74%, var(--sky-blue)); --color-focus: var(--white); }
-.contact h2 { max-width: 16ch; font-size: clamp(2.25rem, 1rem + 4vw, 4.25rem); letter-spacing: -0.035em; }
+:root:not([data-theme='dark']) .contact { --color-ink: var(--white); --color-ink-2: color-mix(in oklab, var(--white) 86%, var(--navy)); --color-paper: var(--navy); --color-paper-hi: color-mix(in oklab, var(--navy) 84%, var(--white)); --color-rule: color-mix(in oklab, var(--navy) 66%, var(--white)); --color-focus: var(--white); }
+.contact__top { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2xl); }
+.contact__read { min-width: 260px; padding-top: 12px; } .contact__read ul { margin-top: 8px; } .contact__read .link { --under: transparent; gap: 12px; }
+.contact h2 { max-width: 17ch; font-size: clamp(2.25rem, 1rem + 4vw, 4.25rem); letter-spacing: -0.035em; }
 .contact .lead { margin-top: 20px; }
 .contact__mail { max-width: none; margin-top: clamp(56px, 7vw, 96px); font-size: clamp(1.25rem, 0.36rem + 4vw, 3.625rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
 .contact__mail a { position: relative; color: var(--color-ink); text-decoration: none; }
 .contact__mail a::after { content: ""; position: absolute; inset: -10px 0; }
-.contact__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: 52px; }
+.contact__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: 60px; }
 .contact__status { min-height: 1.62em; margin-top: 10px; }
 .contact__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-xl); margin-top: clamp(56px, 7vw, 96px); padding-right: 170px; } /* room for the chat button */
 .contact__foot ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
-@media (max-width: 959px) { .contact__foot { padding: 0 0 76px; } }
+@media (max-width: 959px) { .contact__top { grid-template-columns: 1fr; gap: var(--space-lg); } .contact__read ul { display: grid; grid-template-columns: 1fr 1fr; } .contact__foot { padding: 0 0 76px; } }

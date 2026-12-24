@@ -9,8 +9,8 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-// components/Line.jsx takes the scribble over from the splash. If that ever fails, the page still opens.
+// components/Hero.jsx opens the page and takes the frame over from the splash. If that ever fails, the page still opens.
 setTimeout(() => {
-  document.documentElement.classList.add('is-open', 'is-done')
+  document.documentElement.classList.add('is-open')
   document.getElementById('splash')?.remove()
 }, 6000)

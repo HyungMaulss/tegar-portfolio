@@ -1,8 +1,8 @@
-import { Suspense, lazy, useEffect, useRef } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { LanguageProvider } from './context/LanguageContext';
-import Line from './components/Line';
+import Frame from './components/Frame';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Experience from './components/Experience';
@@ -16,13 +16,12 @@ import { hover } from './lib/hover';
 const CodeViewer = lazy(() => import('./components/CodeViewer'));
 const Chatbot = lazy(() => import('./components/Chatbot'));
 
-function HomePage() {
-  const peek = useRef(null);
-  useEffect(() => hover(peek.current), []);
+function HomePage({ read, onRead }) {
+  useEffect(hover, []);
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <Navbar />
+      <Navbar read={read} onRead={onRead} />
       <div className="page">
         <main id="main">
           <Hero />
@@ -31,11 +30,10 @@ function HomePage() {
           <Projects />
           <About />
         </main>
-        <Contact />
-        <Line />
+        <Contact read={read} />
+        <Frame />
       </div>
       <BackToTop />
-      <span ref={peek} className="peek" aria-hidden="true" />
     </>
   );
 }
@@ -54,13 +52,16 @@ function CodeViewerPage() {
 }
 
 export default function App() {
+  // Which sections the visitor has read. Kept here so a visit to a code page does not lose it.
+  const [read, setRead] = useState([]);
+  const onRead = useCallback((id) => setRead((ids) => (ids.includes(id) ? ids : [...ids, id])), []);
   return (
     <LanguageProvider>
       <MotionConfig reducedMotion="user">
         <BrowserRouter>
           <Suspense fallback={<div className="route-loading" role="status" aria-label="Loading"><span /></div>}>
             <Routes>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/" element={<HomePage read={read} onRead={onRead} />} />
               <Route path="/code/:type" element={<CodeViewerPage />} />
             </Routes>
             <Chatbot />

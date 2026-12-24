@@ -1,20 +1,17 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { ThemeToggle, LanguageSwitch } from './Toggles';
-import { Menu, Close } from './Icons';
+import { Menu, Close, Tick } from './Icons';
 import DownloadMenu from './DownloadMenu';
 import Logo from './Logo';
 import './Navbar.css';
 
 // In the order the sections appear on the page.
 const LINKS = [
-    ['experience', 'experience'],
-    ['projects', 'projects'],
-    ['about', 'about'],
-    ['contact', 'contact'],
+    'experience', 'approach', 'projects', 'about', 'contact',
 ];
 
-export default function Navbar() {
+export default function Navbar({ read, onRead }) {
     const { t } = useLanguage();
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -30,9 +27,16 @@ export default function Navbar() {
     // Tells the reader which section they are in.
     useEffect(() => {
         const seen = new IntersectionObserver((list) => list.forEach((e) => setHere((h) => (e.isIntersecting ? e.target.id : h === e.target.id ? '' : h))), { rootMargin: '-40% 0px -55%' });
-        ['top', ...LINKS.map(([, id]) => id)].forEach((id) => { const el = document.getElementById(id); if (el) seen.observe(el); });
+        ['top', ...LINKS].forEach((id) => { const el = document.getElementById(id); if (el) seen.observe(el); });
         return () => seen.disconnect();
     }, []);
+
+    // Staying in a section for a moment counts as reading it; scrolling past it does not.
+    useEffect(() => {
+        if (!LINKS.includes(here)) return;
+        const stayed = setTimeout(() => onRead(here), 1200);
+        return () => clearTimeout(stayed);
+    }, [here, onRead]);
 
     useEffect(() => {
         if (!open) return;
@@ -41,7 +45,7 @@ export default function Navbar() {
         return () => document.removeEventListener('keydown', onKey);
     }, [open]);
 
-    // One orange line for the whole menu: it slides to the link under the pointer, then back to the current section.
+    // One line for the whole menu: it slides to the link under the pointer, then back to the current section.
     const links = useRef(null), line = useRef(null);
     const slide = (link) => {
         if (link) Object.assign(line.current.style, { translate: `${link.offsetLeft}px`, width: `${link.offsetWidth}px` });
@@ -65,8 +69,8 @@ export default function Navbar() {
 
                 <div id="nav-menu" className="nav__menu">
                     <ul ref={links} className="nav__links" onPointerOver={(e) => e.pointerType === 'mouse' && slide(e.target.closest('a') || current())} onPointerLeave={() => slide(current())}>
-                        {LINKS.map(([key, id]) => (
-                            <li key={id}><a href={`#${id}`} className="nav__link" aria-current={here === id ? 'true' : undefined} onClick={close}>{t.nav[key]}</a></li>
+                        {LINKS.map((id) => (
+                            <li key={id} data-state={read.includes(id) ? 'ok' : undefined}><a href={`#${id}`} className="nav__link" aria-current={here === id ? 'true' : undefined} onClick={close}><Tick />{t.nav[id]}</a></li>
                         ))}
                         <li ref={line} className="nav__line" aria-hidden="true" />
                     </ul>

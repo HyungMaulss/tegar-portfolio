@@ -1,33 +1,71 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { pluck } from '../lib/hover';
+import { still } from '../lib/frame';
 import CodeLink from './CodeLink';
-import Letters from './Letters';
+import Demo from './Demo';
+import { Tick } from './Icons';
+import Rise from './Rise';
 import './Approach.css';
 
-// How he tests: the line goes in as a knot and gets calmer over each round, which it ticks off as it leaves.
+// One bug in an example shop, followed through three rounds. Each beat is [round, how long it stays, in ms]; Demo.jsx draws it.
+const BEATS = [[0, 900], [0, 900], [0, 900], [0, 1300], [0, 3000], [1, 1000], [1, 1500], [1, 2400], [1, 2400], [2, 900], [2, 900], [2, 1000], [2, 900], [2, 0]];
+const STARTS = [0, 5, 9], ENDS = [4, 8, 13], LAST = BEATS.length - 1;
+
 export default function Approach() {
     const { t } = useLanguage();
     const s = t.site;
+    const d = t.demo;
     const stage = useRef(null);
-    const shake = (e) => { const r = e.currentTarget.getBoundingClientRect(), b = stage.current.getBoundingClientRect(); pluck(r.left - 20, b.top - 30, r.right + 20, b.bottom + 30); };
+    const [beat, setBeat] = useState(() => (still() ? ENDS[0] : 0));
+    const [playing, setPlaying] = useState(() => !still());
+    const [seen, setSeen] = useState(false);
+    const round = BEATS[beat][0];
+    const over = beat === LAST;
+
+    useEffect(() => { // plays only while someone can see it
+        const watch = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.4 });
+        watch.observe(stage.current);
+        return () => watch.disconnect();
+    }, []);
+
+    useEffect(() => {
+        if (!playing || !seen || over) return;
+        const next = setTimeout(() => setBeat(beat + 1), BEATS[beat][1]);
+        return () => clearTimeout(next);
+    }, [beat, playing, seen, over]);
+
+    const open = (i) => { setBeat(still() ? ENDS[i] : STARTS[i]); setPlaying(!still()); };
+    const control = () => { if (over) open(0); else setPlaying(!playing); };
 
     return (
-        <section id="approach" className="section test" aria-labelledby="test-h" data-line="test">
-            <div className="container over">
-                <div className="test__head">
-                    <h2 id="test-h" data-swell><Letters text={s.approach} /></h2>
-                    <p className="lead">{s.approachLead}</p>
+        <section id="approach" className="section" aria-labelledby="test-h">
+            <div className="container">
+                <h2 id="test-h"><Rise text={s.approach} /></h2>
+                <p className="lead test__lead">{s.approachLead}</p>
+
+                <div className="test__grid">
+                    <ol className="test__steps">
+                        {s.gates.map(([name, line], i) => {
+                            const past = round > i || over;
+                            return (
+                                <li key={name}>
+                                    <button type="button" className="step" data-point="" data-pad="6" data-state={past ? 'ok' : undefined} aria-current={round === i ? 'step' : undefined} onClick={() => open(i)}>
+                                        <Tick /><strong>{name}</strong><span>{line}</span>
+                                        <i style={{ '--done': past ? 1 : round < i ? 0 : (beat - STARTS[i] + 1) / (ENDS[i] - STARTS[i] + 1) }} />
+                                    </button>
+                                </li>
+                            );
+                        })}
+                    </ol>
+                    <div ref={stage} className="test__stage" data-check="" data-pad="12">
+                        <Demo beat={beat} round={round} />
+                        <div className="test__bar">
+                            {!still() && <button type="button" className="btn test__control" onClick={control}>{over ? d.again : playing ? d.pause : d.play}</button>}
+                            <span aria-hidden="true">{s.gates[round][0]}</span>
+                        </div>
+                    </div>
                 </div>
-                <div ref={stage} className="test__stage" data-line="stage" role="img" aria-label={s.figure} />
-                <ol className="test__steps">
-                    {s.gates.map(([name, line]) => (
-                        <li key={name} className="step fill" data-line="step" onPointerEnter={shake}>
-                            <h3>{name}<svg viewBox="0 0 26 20" aria-hidden="true"><path pathLength="1" d="M2 11c3 1 5 4 7 7C12 11 17 5 24 2" /></svg></h3>
-                            <p>{line}</p>
-                        </li>
-                    ))}
-                </ol>
+
                 <p className="test__run">
                     <span>{t.projects.sampleRun}: {s.run}</span>
                     <CodeLink id="cypress" className="link">{s.readCode}</CodeLink>

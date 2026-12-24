@@ -1,4 +1,4 @@
-/* Colours come from the portrait: sky and navy denim, white, and the orange thread of the shirt. */
+/* Navy and white carry the page. Green only ever means passed, orange only ever means something was found. */
 :root {
   color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
@@ -9,13 +9,13 @@
   --container: 1240px; --gutter: 56px; --section-gap: clamp(112px, 13vw, 184px);
   --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-tooltip: 600;
   /* The whole site is these four tones. Every other colour below is a mix of them. */
-  --white: oklch(99.2% 0.003 250); --navy: oklch(29% 0.052 262); --sky-blue: oklch(88.5% 0.05 250); --orange: oklch(70% 0.17 47);
-  --color-paper: var(--white); --color-paper-hi: var(--white); --color-paper-2: color-mix(in oklab, var(--sky-blue) 26%, var(--white)); --color-paper-3: color-mix(in oklab, var(--sky-blue) 58%, var(--white));
+  --white: oklch(99.2% 0.003 250); --navy: oklch(27% 0.06 262); --green: oklch(63% 0.165 152); --orange: oklch(72% 0.17 50);
+  --color-paper: var(--white); --color-paper-hi: var(--white); --color-paper-2: color-mix(in oklab, var(--navy) 4%, var(--white)); --color-paper-3: color-mix(in oklab, var(--navy) 8%, var(--white));
   --color-ink: var(--navy); --color-ink-2: color-mix(in oklab, var(--navy) 84%, var(--white)); --color-muted: color-mix(in oklab, var(--navy) 70%, var(--white));
   --color-rule: color-mix(in oklab, var(--navy) 13%, var(--white));
-  --color-accent: var(--orange); --color-accent-ink: var(--navy); --color-focus: var(--navy);
+  --color-accent: var(--green); --color-accent-ink: var(--navy); --color-focus: var(--navy);
   --color-close: var(--navy);
-  --color-field: var(--sky-blue); --color-on-field: color-mix(in oklab, var(--navy) 90%, var(--sky-blue));
+  --color-field: color-mix(in oklab, var(--navy) 7%, var(--white)); --color-field-ok: color-mix(in oklab, var(--green) 19%, var(--white)); --color-field-bug: color-mix(in oklab, var(--orange) 21%, var(--white));
   --font-display: "Onest", ui-sans-serif, system-ui, sans-serif; --font-body: "Onest", ui-sans-serif, system-ui, sans-serif;
   --radius-card: 16px; --radius-ctl: 10px;
   --shadow-sheet: 0 12px 40px -16px color-mix(in oklab, var(--color-ink) 34%, transparent);
@@ -23,11 +23,11 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   /* The same four tones with their roles swapped. */
-  --color-paper: var(--navy); --color-paper-hi: color-mix(in oklab, var(--navy) 91%, var(--sky-blue)); --color-paper-2: color-mix(in oklab, var(--navy) 91%, var(--sky-blue)); --color-paper-3: color-mix(in oklab, var(--navy) 82%, var(--sky-blue));
+  --color-paper: var(--navy); --color-paper-hi: color-mix(in oklab, var(--white) 7%, var(--navy)); --color-paper-2: color-mix(in oklab, var(--white) 6%, var(--navy)); --color-paper-3: color-mix(in oklab, var(--white) 14%, var(--navy));
   --color-ink: var(--white); --color-ink-2: color-mix(in oklab, var(--white) 86%, var(--navy)); --color-muted: color-mix(in oklab, var(--white) 72%, var(--navy));
   --color-rule: color-mix(in oklab, var(--white) 16%, var(--navy));
   --color-focus: var(--white);
-  --color-close: color-mix(in oklab, var(--navy) 82%, var(--sky-blue));
-  --color-field: color-mix(in oklab, var(--navy) 82%, var(--sky-blue)); --color-on-field: color-mix(in oklab, var(--white) 88%, var(--navy));
+  --color-close: color-mix(in oklab, var(--white) 10%, var(--navy));
+  --color-field: color-mix(in oklab, var(--white) 10%, var(--navy)); --color-field-ok: color-mix(in oklab, var(--green) 20%, var(--navy)); --color-field-bug: color-mix(in oklab, var(--orange) 22%, var(--navy));
   --shadow-sheet: 0 12px 40px -16px color-mix(in oklab, var(--navy) 60%, black);
 }

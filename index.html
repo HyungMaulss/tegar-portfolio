@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
     content="Tegar Maulana, Quality Assurance Engineer in Jakarta. Manual, API, performance and end-to-end automation testing." />
-  <meta name="theme-color" content="#c1ddfd" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#283b59" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#e9ecf0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#293855" media="(prefers-color-scheme: dark)" />
   <title>Tegar Maulana | QA Engineer</title>
   <!-- Set theme before first paint so there is no light/dark flash -->
   <script>
@@ -25,21 +25,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap" rel="stylesheet">
 
   <style>
-    /* Splash: a scribble on the hero's own sky, painted before any script loads. components/Line.jsx untangles it. Colours mirror src/tokens.css. */
-    :root { --splash-sky: oklch(88.5% 0.05 250); --splash-line: oklch(70% 0.17 47); }
-    :root[data-theme="dark"] { --splash-sky: color-mix(in oklab, oklch(29% 0.052 262) 82%, oklch(88.5% 0.05 250)); --splash-line: oklch(70% 0.17 47); }
-    #splash { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: var(--splash-sky); transition: opacity .6s; }
+    /* Splash: the inspection frame on the hero's own ground, painted before any script loads. components/Hero.jsx takes it over. Colours mirror src/tokens.css. */
+    :root { --splash-bg: color-mix(in oklab, oklch(27% .06 262) 7%, oklch(99.2% .003 250)); --splash-ink: oklch(27% .06 262); }
+    :root[data-theme="dark"] { --splash-bg: color-mix(in oklab, oklch(99.2% .003 250) 10%, oklch(27% .06 262)); --splash-ink: oklch(99.2% .003 250); }
+    #splash { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: var(--splash-bg); transition: opacity .35s; }
     #splash.is-done { opacity: 0; pointer-events: none; }
-    #splash path { fill: none; stroke: var(--splash-line); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: scribble .7s cubic-bezier(.45, 0, .3, 1) both; }
-    @media (max-width: 959px) { #splash path { stroke-width: 4; } }
-    @keyframes scribble { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-    @media (prefers-reduced-motion: reduce) { #splash path { animation: none; } #splash { transition: none; } }
+    #splash.is-done .corners { visibility: hidden; } /* the page's own frame is already in its place */
+    #splash .corners { position: relative; width: 104px; height: 104px; overflow: hidden; animation: focus .55s cubic-bezier(.16, 1, .3, 1) both; }
+    #splash i { position: absolute; width: 20px; height: 20px; border: 0 solid var(--splash-ink); }
+    #splash i:nth-of-type(1) { left: 0; top: 0; border-width: 3px 0 0 3px; border-top-left-radius: 8px; } #splash i:nth-of-type(2) { right: 0; top: 0; border-width: 3px 3px 0 0; border-top-right-radius: 8px; }
+    #splash i:nth-of-type(3) { left: 0; bottom: 0; border-width: 0 0 3px 3px; border-bottom-left-radius: 8px; } #splash i:nth-of-type(4) { right: 0; bottom: 0; border-width: 0 3px 3px 0; border-bottom-right-radius: 8px; }
+    #splash .corners::after { content: ""; position: absolute; inset: 0 6px; background: linear-gradient(transparent, oklch(63% .165 152 / .4)); transform: translateY(-110%); animation: scan-in .8s .15s cubic-bezier(.5, 0, .3, 1) infinite; }
+    @keyframes focus { from { opacity: 0; transform: scale(1.7); } }
+    @keyframes scan-in { to { transform: translateY(110%); } }
+    @media (prefers-reduced-motion: reduce) { #splash, #splash *, #splash *::after { animation: none !important; transition: none; } }
   </style>
 </head>
 
 <body>
   <div id="splash" role="status" aria-label="Loading portfolio">
-    <svg width="240" height="240" viewBox="0 0 240 240" aria-hidden="true"><path pathLength="1" d="M199 120Q190 172 161 183Q132 193 105 178Q79 162 74 139Q69 116 79 102Q89 89 101 84Q114 80 128 80Q143 81 157 95Q172 109 172 138Q171 167 147 188Q123 209 94 201Q66 194 60 167Q54 141 69 122Q83 103 99 100Q114 97 125 99Q135 101 146 108Q158 114 165 130Q172 147 161 165Q150 183 124 181Q97 180 81 157Q65 135 71 113Q77 92 93 88Q108 84 118 89Q128 95 135 101Q142 106 148 119Q153 131 145 152Q137 173 110 184Q83 195 59 179Q35 164 37 135Q39 106 63 91Q87 75 109 79Q131 84 142 95Q153 107 157 120Q162 134 159 151Q156 169 136 180Q117 191 90 178Q64 165 57 133Q49 101 67 78Q85 55 107 59Q129 62 138 78Q146 94 144 107Q143 119 139 129Q136 138 124 149Q112 160 89 159Q67 159 53 140Q39 120 50 98Q62 75 88 72Q114 68 130 82Q147 96 147 110Q147 123 143 131Q139 139 133 148Q126 157 110 161Q93 164 76 146Q59 129 63 97Q67 66 93 49Q119 32 143 44Q167 56 170 80Q173 104 162 120Q152 136 138 143Q125 151 108 152Q91 154 71 143Q51 131 46 105Q41 80 63 61Q85 43 116 51Q147 59 160 84Q172 109 163 126Q154 143 142 146Q129 148 120 147Q112 145 101 141Q91 136 85 120Q79 103 91 81Q103 59 129 54Q156 49 171 68Q187 86 179 108Q171 130 154 137Q136 145 124 142Q112 140 103 135Q93 130 83 117Q72 104 75 83Q78 62 102 52Q126 42 152 60Q179 78 183 110Q186 142 168 159Q150 177 131 173"/></svg>
+    <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </div>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
