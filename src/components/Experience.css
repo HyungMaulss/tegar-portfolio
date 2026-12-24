@@ -1,65 +1,15 @@
-/* Rows: when, what, the detail. */
-.jobs {
-    margin-top: var(--space-2xl);
-}
-
-.job {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
-    gap: var(--space-xs) var(--gap-columns);
-    padding-block: var(--space-lg);
-    border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--color-on-field) 28%, var(--color-field));
-}
-
-.job__when {
-    display: grid;
-    align-content: start;
-    color: var(--color-on-field);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-}
-
-.job__when span + span,
-.job__company,
-.job__tags {
-    color: color-mix(in oklab, var(--color-on-field) 78%, var(--color-field));
-}
-
-.job__role {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-2xs) var(--space-sm);
-}
-
-/* The current job's tag: a paper rule on the field; orange fill stays on the one action. */
-.job__now {
-    padding: var(--space-3xs) var(--space-xs);
-    border: var(--rule-hair) solid var(--color-on-field);
-    border-radius: 2px;
-    color: var(--color-on-field);
-    font-family: var(--font-body);
-    font-size: var(--text-xs);
-    font-weight: 500;
-    letter-spacing: 0;
-}
-
-.job__company {
-    margin-top: var(--space-2xs);
-}
-
-.job__summary {
-    color: var(--color-on-field);
-}
-
-.job__tags {
-    margin-top: var(--space-xs);
-    font-size: var(--text-sm);
-}
-
-@media (max-width: 60rem) {
-    .job {
-        grid-template-columns: minmax(0, 1fr);
-    }
+.work__grid { display: grid; grid-template-columns: 4fr 8fr; gap: var(--space-xl); }
+.work h2 { align-self: start; position: sticky; top: 120px; max-width: 9ch; }
+.jobs { display: grid; gap: clamp(56px, 6vw, 84px); padding-bottom: var(--space-xl); }
+.job { padding-left: 84px; }
+.job__when { color: var(--color-muted); font-size: var(--text-sm); }
+.job h3 { margin-top: 4px; }
+.job:first-child h3 { font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.5rem); letter-spacing: -0.028em; line-height: 1.1; }
+.job__company { color: var(--color-ink); font-weight: 500; margin-top: 4px; }
+.job__summary { max-width: 50ch; margin-top: 12px; }
+.job__tags { margin-top: 8px; color: var(--color-muted); font-size: var(--text-sm); }
+@media (max-width: 959px) {
+  .work__grid { display: block; }
+  .work h2 { position: static; margin-bottom: 84px; }
+  .job { padding-left: 44px; }
 }

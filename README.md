@@ -28,9 +28,12 @@ src/
   lib/
     chatbot.js       closed-domain intent matcher: answers are built only from the data above
     chatbot.test.js  intent + off-topic refusal tests
+    line.js          geometry of the one orange line that runs through the page (Line.jsx places and draws it)
+    spread.js        the page change that spreads from the pressed control (theme, language, code pages)
   components/        one component + one CSS file per section (Logo.jsx is the traced brand logo)
   context/           language provider (persists choice in localStorage)
-  index.css          design tokens (light/dark), base styles, shared pieces
+  tokens.css         the four colour tones and everything mixed from them, spacing, type
+  base.css index.css base styles, shared pieces
 ```
 
 To change content, edit `src/data/`. Components only render it.

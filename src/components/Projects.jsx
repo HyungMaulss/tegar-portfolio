@@ -1,60 +1,68 @@
-import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { projectLinks, sourceIds } from '../data/profile';
+import CodeLink from './CodeLink';
 import './Projects.css';
 
-// The rest of the work as an index that opens: one row per project, each opening into its case.
+// Finished products first (largest first), then the test suites, then coursework.
+const PRODUCTS = ['ambang', 'absensip', 'erteku', 'agent-mine', 'cashflow'];
+
 export default function Projects() {
     const { t } = useLanguage();
     const p = t.projects;
     const s = t.site;
-    const items = p.items.filter((i) => i.id !== 'cypress');
+    const find = (id) => p.items.find((i) => i.id === id);
+    const course = p.items.filter((i) => !PRODUCTS.includes(i.id) && !sourceIds.includes(i.id));
 
     return (
-        <section id="projects" className="section" aria-labelledby="projects-q">
-            <div className="container">
-                <div className="work__head">
-                    <h2 id="projects-q" className="q">{s.projectsQ}</h2>
-                    <p className="lead">{p.note}</p>
-                </div>
+        <section id="projects" className="section" aria-labelledby="projects-h">
+            <div className="container over">
+                <h2 id="projects-h">{p.title}</h2>
 
-                <ol className="index set">
-                    {items.map((item, i) => {
-                        const links = projectLinks[item.id] || {};
-                        const hasSource = sourceIds.includes(item.id);
+                <ul className="shots">
+                    {PRODUCTS.map(find).map((item, i) => {
+                        const { live, code, shot } = projectLinks[item.id];
                         return (
-                            <li key={item.id}>
-                                <details className="row" open={hasSource || item.id === 'ambang'}>
-                                    <summary className="row__sum">
-                                        <span className="row__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                                        <h3 className="row__title">{item.title}</h3>
-                                        <span className="row__type">{item.type}</span>
-                                        <span className="row__stack">{item.tags.join(', ')}</span>
-                                        <span className="row__line">{item.desc}</span>
-                                    </summary>
-                                    <div className={`row__case ${links.shot ? 'has-shot' : ''}`}>
-                                        {links.shot && (
-                                            <figure className="row__shot crop">
-                                                <div className="row__slot" data-slot={item.id} data-kind="product" data-alt={`${item.title}, the live product`}>
-                                                    <img src={links.shot} alt={`${item.title}, ${item.type.toLowerCase()}`} width="1000" height="625" loading="lazy" />
-                                                </div>
-                                            </figure>
-                                        )}
-                                        <div className="row__body">
-                                            <p>{item.desc}</p>
-                                            <p className="row__links">
-                                                {hasSource && <Link to={`/code/${item.id}`} className="link">{s.readCode}</Link>}
-                                                {links.live && <a href={links.live} className="link" target="_blank" rel="noopener noreferrer">{s.live}</a>}
-                                                {links.code && <a href={links.code} className="link" target="_blank" rel="noopener noreferrer">{s.code}</a>}
-                                                {!hasSource && !links.code && links.shot && <span className="row__note">{s.private}</span>}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </details>
+                            <li key={item.id} className="shot">
+                                <div className="shot__img" data-line="shot">
+                                    <img src={shot} alt="" width="1000" height="625" loading={i ? 'lazy' : undefined} />
+                                </div>
+                                <div className="shot__text">
+                                    <h3>{item.title}</h3>
+                                    <p>{item.desc}</p>
+                                    <p className="shot__meta">{item.type}. {item.tags.join(', ')}</p>
+                                    <p className="shot__links">
+                                        {live && <a href={live} target="_blank" rel="noopener noreferrer" className="link">{s.live}<span className="visually-hidden">: {item.title}</span></a>}
+                                        {code
+                                            ? <a href={code} target="_blank" rel="noopener noreferrer" className="link">{s.code}<span className="visually-hidden">: {item.title}</span></a>
+                                            : <span className="shot__private">{s.private}</span>}
+                                    </p>
+                                </div>
                             </li>
                         );
                     })}
-                </ol>
+                </ul>
+
+                <div className="suites">
+                    <div className="suites__head">
+                        <h3>{s.suites}</h3>
+                        <p>{p.note}</p>
+                    </div>
+                    <ul className="suites__list" data-line="suites">
+                        {sourceIds.map(find).map((item) => (
+                            <li key={item.id}>
+                                <CodeLink id={item.id} className="suite">
+                                    <strong>{item.title}</strong>
+                                    <span>{item.desc}</span>
+                                    <em>{s.readCode}</em>
+                                </CodeLink>
+                            </li>
+                        ))}
+                        <li className="suites__course">
+                            <h3>{s.course}</h3>
+                            {course.map((item) => <p key={item.id}><strong>{item.title}.</strong> {item.desc}</p>)}
+                        </li>
+                    </ul>
+                </div>
             </div>
         </section>
     );

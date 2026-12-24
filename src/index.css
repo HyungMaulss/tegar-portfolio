@@ -1,135 +1,67 @@
-/* Hallmark · shape: Conversational FAQ (draw bd6705) · genre: editorial · theme: Studio (deal 3/3, seed portfolio-engineer-recruiters-experience-fa1b·1a20a375·2026-12-10·r0) · redesign: full · job: hire · draw: bd6705
- * hero: Poster · nav: slab · footer: colophon block · imagery: the user's portrait, screenshots 5 (live products), the product built (the replayed Cypress run) · signature: the name set on its true metric guides, measured letter by letter under the pointer
- * axes: light/roman-serif/warm · posture: full-palette (paper, ink, orange signal, cobalt field; four colours at the owner's request) · modes: light+dark · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, a long page of real content; each section is one question with one composition, and the index opens instead of listing everything at once */
-/* Hallmark · hero-review: fix · 4 findings · 3 resolved 1 partial (registration targets and second-line guides added; no clear-space box) */
-/* Hallmark · finish-review: subagent · 7 findings · 6 resolved 1 partial (the experience head stays plain: "Where have you worked?") · gap: none */
-/* Hallmark · owner's requests over the theme: four colours (a cobalt field beside Studio's one orange) and a frosted floating nav once the page scrolls */
-/* Hallmark · waive 80 · role="img" with an aria-label naming it a diagram of the three test gates · the owner asked for this Hairline figure of how Tegar tests a release */
-/* Hallmark · waive 71 · the index rows set each title on the same line as its numeral · the numeral and title read as one row label, the rows part by hairlines */
-/* Hallmark · reworded "Tegar Maulana." to "Tegar Maulana" · the trailing dot was decoration on the name */
-/* Hallmark · reworded "Where I have worked" to "Where has he worked?" · shape 06 heads each section with a question */
-/* Hallmark · reworded "Things I have tested and built" to "What else has he built?" · shape 06 heads each section with a question */
-/* Hallmark · reworded "I care about the part nobody notices, until it breaks." to "Who is Tegar?" · 38iii names the accented word; the line stays as the section's statement */
-/* Hallmark · reworded "Have a release coming up? Let's test it together." to "Have a release coming up?" · 38iii names the accented second line; it moves into the answer */
 @import url("./tokens.css");
 @import url("./base.css");
 
-/* The previous system's names, kept as aliases so the chat assistant, the code viewer and the toggles take the Studio tokens without a rewrite. */
+/* Older names the chat assistant and the code viewer still use. */
 :root {
-  --sky: var(--color-paper);
-  --ink: var(--color-ink);
-  --sun: var(--color-accent);
-  --on-sun: var(--color-accent-ink);
-  --muted: var(--color-muted);
-  --line: var(--color-rule);
-  --line-2: var(--color-muted);
-  --panel: var(--color-ink);
-  --on-panel: var(--color-paper);
-  --r-sm: var(--radius-card);
-  --r-md: var(--radius-card);
-  --r-lg: var(--radius-card);
-  --ease: var(--ease-out);
-  --font: var(--font-body);
-  --font-head: var(--font-display);
-  --font-code: ui-monospace, "Cascadia Code", Consolas, monospace;
-  --nav-h: 72px;
-  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --sky: var(--color-paper); --ink: var(--color-ink); --sun: var(--color-accent); --on-sun: var(--color-accent-ink);
+  --muted: var(--color-muted); --line: var(--color-rule);
+  --r-sm: 12px; --r-lg: var(--radius-card); --ease: var(--ease-out);
+  --font: var(--font-body); --font-code: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --rule-hair: 1px; --nav-h: 76px;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
-body { color: var(--color-ink-2); }
-h1, h2, h3, strong { color: var(--color-ink); }
-ul, ol { margin: 0; padding: 0; list-style: none; }
-button { color: inherit; background: none; border: 0; }
-a[href], button { cursor: pointer; }
-button:disabled { cursor: not-allowed; }
+.container { width: 100%; max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-top: var(--section-gap); }
 
-.skip-link {
-  position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-tooltip);
-  padding: var(--space-xs) var(--space-md); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 500;
-}
+/* Layers: grounds and the portrait, then the line, then everything to read or press. */
+.page { position: relative; }
+.line { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; }
+.line.is-above { z-index: 1001; }
+.over { position: relative; z-index: 2; }
+
+.skip-link { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-tooltip); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-ctl); background: var(--color-ink); color: var(--color-paper); }
 .skip-link:focus { top: var(--space-sm); }
 
-/* The generated proof ground: a dot grid under a fine grain, only behind the hero, nav and footer. */
-.proof {
-  background-color: var(--color-paper);
-  background-image: var(--grain), radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.4px);
-  background-size: 160px 160px, 24px 24px;
-}
-
-/* Crop marks: eight short ticks just off the corners of a printed piece. */
-.crop { position: relative; --l: 8px; --o: 12px; }
-.crop::before {
-  content: ""; position: absolute; inset: calc(-1 * var(--o)); pointer-events: none;
-  background:
-    linear-gradient(var(--color-mark), var(--color-mark)) 0 var(--o) / var(--l) 1px no-repeat,
-    linear-gradient(var(--color-mark), var(--color-mark)) var(--o) 0 / 1px var(--l) no-repeat,
-    linear-gradient(var(--color-mark), var(--color-mark)) 100% var(--o) / var(--l) 1px no-repeat,
-    linear-gradient(var(--color-mark), var(--color-mark)) calc(100% - var(--o)) 0 / 1px var(--l) no-repeat,
-    linear-gradient(var(--color-mark), var(--color-mark)) 0 calc(100% - var(--o)) / var(--l) 1px no-repeat,
-    linear-gradient(var(--color-mark), var(--color-mark)) var(--o) 100% / 1px var(--l) no-repeat,
-    linear-gradient(var(--color-mark), var(--color-mark)) 100% calc(100% - var(--o)) / var(--l) 1px no-repeat,
-    linear-gradient(var(--color-mark), var(--color-mark)) calc(100% - var(--o)) 100% / 1px var(--l) no-repeat;
-}
-
-/* Sections: a question as the head, its answer under it. */
-.section { padding-block: var(--section-gap) 0; }
-/* Bands. The cobalt field takes paper type, every colour swapped in the same rule set; the tint keeps ink. */
-.section--band { margin-top: var(--section-gap); padding-block: var(--section-gap-s); background: var(--color-field); color: var(--color-on-field); }
-.section--band h2, .section--band h3, .section--band strong { color: var(--color-on-field); }
-.section--band .set { border-top-color: var(--color-on-field); }
-.section--tint { margin-top: var(--section-gap); padding-block: var(--section-gap-s); background: var(--color-field-2); color: var(--color-ink-2); }
-.q { max-width: 22ch; }
-.q-lead { margin-top: var(--space-md); }
-.set { border-top: var(--rule-hair) solid var(--color-ink); }
-
-/* Printed controls: an ink border, a second rule inset inside it, crop marks that open on hover. */
 .btn {
-  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
-  min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-ink); border-radius: 2px;
-  background: transparent; color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none;
-  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 54px; padding: 0 26px;
+  border-radius: var(--radius-ctl); background: color-mix(in oklab, var(--color-paper-hi) 62%, transparent); color: var(--color-ink);
+  font-weight: 500; line-height: 1.2; text-decoration: none; white-space: nowrap;
+  transition: background-color var(--dur-short), transform var(--dur-short) var(--ease-out);
 }
-.btn::after { content: ""; position: absolute; inset: 2px; border: var(--rule-hair) solid var(--color-mark); border-radius: 1px; pointer-events: none; opacity: 0.35; }
-.btn:hover { background: var(--color-paper-2); }
-.btn:active { transform: translateY(1px); }
-.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
-.btn--primary, .btn--ink { background: var(--color-accent); color: var(--color-accent-ink); }
-.btn--primary:hover, .btn--ink:hover { background: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink)); }
-.btn svg { flex-shrink: 0; }
+.btn:hover { background: var(--color-paper-hi); transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn--ink { background: var(--color-ink); color: var(--color-paper); }
+.btn--ink:hover { background: color-mix(in oklab, var(--color-ink) 86%, var(--color-field)); }
+.btn:disabled { opacity: 0.55; transform: none; }
 
-/* A typographic link: underline, orange on hover. */
-.link {
-  display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px;
-  color: var(--color-ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
-  transition: text-decoration-color var(--dur-short) var(--ease-out);
+/* Links carry a quiet rule; the orange line draws over it on hover, focus and for the current section. */
+.link, .nav__link {
+  --draw: 0%;
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink); font-weight: 500; text-decoration: none;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) 0 calc(50% + 0.78em) / var(--draw) 2.5px no-repeat, linear-gradient(var(--under, color-mix(in oklab, var(--color-ink) 26%, transparent)), var(--under, color-mix(in oklab, var(--color-ink) 26%, transparent))) 0 calc(50% + 0.78em) / 100% 1.5px no-repeat;
+  transition: background-size 0.45s var(--ease-out);
 }
-.link:hover { text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
-.link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.link:hover, .link:focus-visible, .nav__link:hover, .nav__link[aria-current] { --draw: 100%; }
 
-.logo__check { fill: currentColor; }
-
-/* Route fallback (code viewer chunk): one orange guide drawing across. */
 .route-loading { min-height: 60svh; display: grid; place-items: center; }
-.route-loading span { display: block; width: 200px; height: 1px; background: var(--color-accent); transform-origin: left; animation: guide-draw 1s var(--ease-out) infinite alternate; }
+.route-loading span { width: 160px; height: 4px; border-radius: 4px; background: var(--color-accent); transform-origin: left; animation: route-draw 0.9s var(--ease-out) infinite alternate; }
+@keyframes route-draw { from { transform: scaleX(0.1); } }
 
-/* Floating back-to-top, stacked above the chat launcher. Hidden only once the script runs. */
 .to-top {
-  position: fixed; right: var(--space-lg); bottom: 88px; z-index: var(--z-sticky);
-  width: 48px; height: 48px; display: grid; place-items: center;
-  border: var(--rule-hair) solid var(--color-ink); border-radius: 2px; background: var(--color-paper); color: var(--color-ink);
-  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), visibility 0s;
+  position: fixed; right: var(--space-lg); bottom: 88px; z-index: var(--z-sticky); width: 52px; height: 52px; display: grid; place-items: center;
+  border-radius: var(--radius-ctl); background: var(--color-paper-hi); color: var(--color-ink); box-shadow: var(--shadow-sheet);
+  transition: opacity var(--dur-short), transform var(--dur-short) var(--ease-out), visibility 0s;
 }
-.js .to-top:not(.is-on) { opacity: 0; visibility: hidden; transform: translateY(8px); }
-.to-top:hover { background: var(--color-paper-2); }
-.to-top:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.to-top:not(.is-on) { opacity: 0; visibility: hidden; transform: translateY(10px); }
+.to-top:hover { transform: translateY(-3px); }
 
-/* The one motion the theme allows: a construction guide draws in along its length, once. */
-@keyframes guide-draw { from { transform: scaleX(0); } }
+/* The page waits for the scribble to become the signature, then comes in around it. */
+.nav, .hero__text > *, .hero__photo, .facts { transition: opacity 0.7s, transform 1s var(--ease-out); }
+html:not(.is-open) :is(.nav, .hero__text > *, .facts) { opacity: 0; transform: translateY(18px); }
+html:not(.is-open) .hero__photo { opacity: 0; transform: translateY(56px); }
+.is-open .hero__text > :nth-child(2) { transition-delay: 0.08s; } .is-open .hero__text > :nth-child(3) { transition-delay: 0.16s; } .is-open .hero__text > :nth-child(4) { transition-delay: 0.24s; }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .route-loading span { animation: none; }
-}
+/* Theme and language spread over the page from the button that was pressed. */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: spread 0.75s cubic-bezier(0.5, 0, 0.2, 1); }
+@keyframes spread { from { clip-path: circle(0 at var(--from-x) var(--from-y)); } to { clip-path: circle(150vmax at var(--from-x) var(--from-y)); } }

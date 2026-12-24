@@ -1,41 +1,24 @@
-/* A printed control floating on the page: ink border, an inset rule, the sheet shadow paper objects take. */
 .chat-launcher {
     position: fixed;
     right: var(--space-lg);
     bottom: var(--space-lg);
     z-index: var(--z-sticky);
-    min-height: 48px;
-    padding: 0 var(--space-lg);
-    border: var(--rule-hair) solid var(--color-ink);
-    border-radius: 2px;
-    background: var(--color-paper-hi);
-    color: var(--color-ink);
+    min-height: 52px;
+    padding: 0 22px;
+    border-radius: var(--radius-ctl);
+    background: var(--color-ink);
+    color: var(--color-paper);
     font-weight: 500;
     font-size: var(--text-sm);
     box-shadow: var(--shadow-sheet);
-    transition: background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), visibility 0s;
-}
-
-.chat-launcher::after {
-    content: "";
-    position: absolute;
-    inset: 2px;
-    border: var(--rule-hair) solid var(--color-mark);
-    border-radius: 1px;
-    opacity: 0.35;
-    pointer-events: none;
+    transition: opacity var(--dur-short), transform var(--dur-short) var(--ease-out), visibility 0s;
 }
 
 .chat-launcher:hover {
-    background: var(--color-paper-2);
+    transform: translateY(-3px);
 }
 
-.chat-launcher:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 3px;
-}
-
-.js .chat-launcher:not(.is-shown) {
+.chat-launcher:not(.is-shown) {
     opacity: 0;
     visibility: hidden;
     transform: translateY(8px);
@@ -68,7 +51,7 @@
 
 .chat__title {
     font-size: 1.15rem;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: -0.02em;
 }
 
@@ -83,13 +66,13 @@
     padding: 0 var(--space-md);
     border-radius: var(--r-sm);
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--muted);
     transition: background-color 0.2s, color 0.2s;
 }
 
 .chat__close:hover {
-    background: var(--line);
+    background: var(--color-paper-3);
     color: var(--ink);
 }
 
@@ -118,7 +101,7 @@
 
 .chat__msg.is-bot {
     align-self: flex-start;
-    background: var(--line);
+    background: var(--color-paper-3);
     border-bottom-left-radius: 6px;
 }
 
@@ -209,7 +192,7 @@
     min-width: 0;
     min-height: 48px;
     padding: 0 16px;
-    background: var(--line);
+    background: var(--color-paper-3);
     border: 1px solid transparent;
     border-radius: 14px;
     font-size: 16px; /* prevents iOS zoom on focus */
@@ -228,7 +211,8 @@
 .chat__send:disabled {
     opacity: 0.55;
     cursor: not-allowed;
-    background: var(--color-paper-3);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
     transform: none;
 }
 
@@ -254,4 +238,8 @@
         overflow-x: auto;
         scrollbar-width: none;
     }
+}
+
+@media (max-width: 959px) {
+    .chat-launcher { right: var(--space-md); bottom: var(--space-md); min-height: 46px; padding: 0 16px; }
 }

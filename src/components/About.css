@@ -1,74 +1,8 @@
-/* Hallmark · component styles of the page stamped in src/index.css (Studio, Conversational FAQ, redesign: full) */
-/* Hallmark · dismissed 28a · the hero portrait is the LCP with fetchpriority high; the lazy index screenshots open below the fold */
-/* Split: the story on five columns, the facts on seven. */
-.about__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-2xl) var(--gap-columns);
-    align-items: start;
-}
-
-.about__statement {
-    margin-top: var(--space-lg);
-    max-width: 24ch;
-    color: var(--color-ink);
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    line-height: 1.25;
-    text-wrap: balance;
-}
-
-.about__p {
-    margin-top: var(--space-md);
-    max-width: 52ch;
-    color: var(--color-muted);
-}
-
-/* Facts as rows: the name of the fact, then its value. */
-.facts {
-    margin: 0;
-}
-
-.facts > div {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
-    gap: var(--space-xs) var(--gap-columns);
-    padding-block: var(--space-md);
-    border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.facts dt {
-    color: var(--color-muted);
-    font-size: var(--text-sm);
-    font-weight: 500;
-}
-
-.facts dd {
-    margin: 0;
-    color: var(--color-ink);
-}
-
-.toolbox__title {
-    margin-bottom: var(--space-md);
-}
-
-.tools {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs);
-}
-
-.tools li {
-    padding: var(--space-2xs) var(--space-sm);
-    border: var(--rule-hair) solid var(--color-rule);
-    border-radius: 2px;
-    font-size: var(--text-sm);
-    font-weight: 500;
-}
-
-@media (max-width: 60rem) {
-    .about__grid,
-    .facts > div {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
+.about__say { max-width: 17ch; font-size: clamp(2.25rem, 1rem + 4.6vw, 4.75rem); letter-spacing: -0.035em; line-height: 1.1; }
+.about__grid { margin-top: clamp(104px, 11vw, 150px); padding-left: 33.4%; }
+.about__text > p + p { margin-top: 18px; }
+.about__text h3 { margin-top: var(--space-2xl); }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg) var(--space-xl); margin-top: var(--space-md); }
+.tools dd { color: var(--color-ink); font-weight: 500; }
+@media (max-width: 959px) { .about__grid { margin-top: 84px; padding-left: 0; } }
+@media (max-width: 480px) { .tools { grid-template-columns: 1fr; gap: var(--space-md); } }

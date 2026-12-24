@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { spread } from '../lib/spread';
 import './Toggles.css';
 
 export function ThemeToggle() {
@@ -15,7 +16,7 @@ export function ThemeToggle() {
     };
 
     return (
-        <button type="button" className="toggle theme-toggle" onClick={toggle} aria-label={next === 'dark' ? t.theme.toDark : t.theme.toLight}>
+        <button type="button" className="toggle theme-toggle" onClick={(e) => spread(e.currentTarget, toggle)} aria-label={next === 'dark' ? t.theme.toDark : t.theme.toLight}>
             <span className="theme-toggle__icon" data-theme={theme} aria-hidden="true" />
         </button>
     );
@@ -31,7 +32,7 @@ export function LanguageSwitch() {
                     type="button"
                     className="toggle"
                     aria-pressed={language === code}
-                    onClick={() => setLanguage(code)}
+                    onClick={(e) => code !== language && spread(e.currentTarget, () => setLanguage(code))}
                 >
                     {code.toUpperCase()}
                 </button>

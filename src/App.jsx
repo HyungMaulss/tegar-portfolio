@@ -1,16 +1,15 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useNavigate, useParams } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { LanguageProvider } from './context/LanguageContext';
+import Line from './components/Line';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Case from './components/Case';
-import Approach from './components/Approach';
-import About from './components/About';
 import Experience from './components/Experience';
+import Approach from './components/Approach';
 import Projects from './components/Projects';
+import About from './components/About';
 import Contact from './components/Contact';
-import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 
 const CodeViewer = lazy(() => import('./components/CodeViewer'));
@@ -21,16 +20,17 @@ function HomePage() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
-      <main id="main">
-        <Hero />
-        <Case />
-        <Approach />
-        <Experience />
-        <Projects />
-        <About />
+      <div className="page">
+        <main id="main">
+          <Hero />
+          <Experience />
+          <Approach />
+          <Projects />
+          <About />
+        </main>
         <Contact />
-      </main>
-      <Footer />
+        <Line />
+      </div>
       <BackToTop />
     </>
   );
@@ -39,10 +39,14 @@ function HomePage() {
 function CodeViewerPage() {
   const { type } = useParams();
   const navigate = useNavigate();
+  const { key } = useLocation();
   // Braces matter: scrollTo returns a Promise in recent Chrome, and an effect must not return one.
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [type]);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [type]);
+  useEffect(() => { document.getElementById('splash')?.remove(); }, []);
+  // Back returns to where the reader left off, unless this page was opened directly.
+  const back = () => (key === 'default' ? navigate('/') : navigate(-1));
   // key: switching suites remounts the viewer, resetting view/copy state.
-  return <CodeViewer key={type} codeType={type} onBack={() => navigate('/')} />;
+  return <CodeViewer key={type} codeType={type} onBack={back} />;
 }
 
 export default function App() {

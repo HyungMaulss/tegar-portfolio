@@ -1,60 +1,9 @@
-.dl {
-    position: relative;
-}
-
-.dl__btn {
-    min-height: 44px;
-    padding: 0 var(--space-md);
-    font-size: var(--text-sm);
-}
-
-/* The menu is a printed sheet: paper, an ink border, the sheet shadow. */
-.dl__menu {
-    position: absolute;
-    right: 0;
-    top: calc(100% + var(--space-xs));
-    z-index: var(--z-dropdown);
-    min-width: 250px;
-    padding: var(--space-2xs);
-    border: var(--rule-hair) solid var(--color-ink);
-    border-radius: var(--radius-card);
-    background: var(--color-paper-hi);
-    color: var(--color-ink);
-    box-shadow: var(--shadow-sheet);
-}
-
-.dl__menu a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-    min-height: 44px;
-    padding: 0 var(--space-sm);
-    border-radius: 2px;
-    font-size: var(--text-sm);
-    font-weight: 500;
-    text-decoration: none;
-    transition: background-color var(--dur-short) var(--ease-out);
-}
-
-.dl__menu a:hover {
-    background: var(--color-paper-2);
-}
-
-.dl__menu a:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: -2px;
-}
-
-.dl__format {
-    padding: var(--space-3xs) var(--space-xs);
-    border: var(--rule-hair) solid var(--color-rule);
-    border-radius: 2px;
-    color: var(--color-muted);
-    font-size: var(--text-xs);
-    font-variant-numeric: tabular-nums;
-}
-
-.dl--short .dl__btn svg {
-    display: none;
-}
+.dl { position: relative; }
+.dl__btn { min-height: 46px; padding: 0 18px; font-size: var(--text-sm); }
+.is-scrolled .dl__btn { background: var(--color-field); }
+.dl__menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: var(--z-dropdown); min-width: 250px; padding: 8px; border-radius: 18px; background: var(--color-paper-hi); color: var(--color-ink); box-shadow: var(--shadow-sheet); transform-origin: top right; animation: dl-in 0.35s var(--ease-out); }
+@keyframes dl-in { from { opacity: 0; transform: translateY(-6px) scale(0.96); } }
+.dl__menu a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 48px; padding: 0 14px; border-radius: 12px; font-size: var(--text-sm); font-weight: 500; text-decoration: none; transition: background-color var(--dur-short); }
+.dl__menu a:hover { background: var(--color-paper-2); }
+.dl__format { color: var(--color-muted); font-weight: 400; }
+.dl--short .dl__btn svg { display: none; }

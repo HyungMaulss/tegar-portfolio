@@ -74,8 +74,8 @@
     left: 0;
     right: 0;
     bottom: -1px;
-    height: 2px;
-    background: var(--ink);
+    height: 2.5px;
+    background: var(--color-accent);
     transform: scaleX(0);
     transition: transform 0.35s var(--ease);
 }
@@ -348,8 +348,8 @@
 }
 
 .cv__title {
-    font-weight: 800;
-    letter-spacing: -0.045em;
+    font-weight: 500;
+    letter-spacing: -0.035em;
 }
 
 .cv__viewport {
@@ -359,16 +359,16 @@
 }
 
 .cv__views {
-    border-radius: 999px;
+    border-radius: 14px;
     overflow: hidden;
 }
 
 .cv__action {
-    border-radius: 999px;
+    border-radius: 14px;
 }
 
 .cv-stats dd {
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: -0.03em;
 }
 
