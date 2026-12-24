@@ -8,6 +8,7 @@ export const profile = {
     github: 'https://github.com/HyungMaulss',
     cv: '/CV - Tegar_Maulana.pdf',
     photo: '/tegar.webp',
+    photoSmall: '/tegar-small.webp',
     // Portfolio deck: `npm run resume` builds the PPT, `npm run resume:pdf` exports the PDF.
     deckPdf: '/Tegar-Maulana-Portfolio.pdf',
     deckPpt: '/Tegar-Maulana-Portfolio.pptx',

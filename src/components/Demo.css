@@ -20,6 +20,14 @@
 .app__pay { display: grid; place-items: center; height: 48px; border-radius: var(--radius-ctl); background: var(--color-ink); color: var(--color-paper); font-weight: 500; }
 .app .is-hit { animation: hit 0.45s 0.1s var(--ease-out) backwards; }
 @keyframes hit { 40% { scale: 0.86; background: var(--color-accent); } }
+/* The login screen wipes in over the cart, fills itself in, and wipes out again. */
+.app__login { position: absolute; inset: 0; display: grid; align-content: start; padding: 20px; border-radius: inherit; background: var(--color-paper-hi); clip-path: inset(0); transition: clip-path 0.55s cubic-bezier(0.5, 0, 0.2, 1); }
+.app__login.is-next { clip-path: inset(0 0 0 100%); } .app__login.is-past { clip-path: inset(0 100% 0 0); }
+.app__login > p:not([class]) { height: 74px; color: var(--color-muted); } .app__login span { display: block; height: 42px; margin-top: 4px; padding: 0 12px; border-radius: var(--radius-ctl); background: var(--color-paper-3); color: var(--color-ink); line-height: 42px; }
+.app__login b { display: inline-block; overflow: hidden; vertical-align: top; white-space: nowrap; font-weight: 500; border-right: 2px solid var(--color-accent); }
+.app__login:not(.is-next, .is-past) b { animation: typed 0.55s 0.35s steps(14) backwards; } .app__login:not(.is-next, .is-past) p + p + p b { animation: typed 0.3s 0.95s steps(8) backwards; }
+@keyframes typed { from { max-width: 0; } to { max-width: 220px; } }
+.app__login .app__pay { margin-top: 42px; } .app__login .is-hit { animation-delay: 1.25s; }
 .app__paid { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 14px; border-radius: inherit; background: var(--color-paper-hi); font-weight: 600; font-size: var(--text-lg); clip-path: circle(0 at 50% 84%); transition: clip-path 0.7s cubic-bezier(0.5, 0, 0.2, 1); }
 .app__paid.is-on { clip-path: circle(120% at 50% 84%); } .app__paid .tick { width: 56px; height: 56px; }
 .app__hand { position: absolute; left: 0; top: 0; width: 26px; height: 26px; fill: var(--color-ink); stroke: var(--color-paper-hi); stroke-width: 1.5; transition: translate 0.75s cubic-bezier(0.5, 0, 0.2, 1); }
@@ -31,6 +39,7 @@
 .wire.is-on { transform: none; }
 .wire i { position: relative; display: block; width: 12px; height: 12px; margin-top: -5px; border-radius: 50%; background: var(--color-ink); animation: answer 0.9s cubic-bezier(0.5, 0, 0.2, 1) both; }
 .wire.is-out i { animation-name: ask; } .wire[data-state='bug'] i { background: var(--orange); } .wire:not(.is-out)[data-state='ok'] i { background: var(--color-accent); }
+.wire.is-busy i { background: var(--color-accent); animation: ask 0.34s cubic-bezier(0.5, 0, 0.2, 1) 8 alternate; }
 @keyframes ask { from { left: 0; } to { left: calc(100% - 12px); } } @keyframes answer { from { left: calc(100% - 12px); } to { left: 0; } }
 
 .side { display: grid; align-items: center; }
@@ -40,6 +49,11 @@
 .note dl { display: grid; gap: 10px; margin-top: 14px; } .note dd { color: var(--color-ink); font-weight: 500; font-variant-numeric: tabular-nums; }
 .note > p + dl + p, .note ul + p { min-height: 2.8em; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--color-rule); }
 .note ul + p { min-height: 0; } .note ul + p strong { font-size: var(--text-lg); font-weight: 600; }
+/* The load test: one bar for each step up in buyers, under a limit it must not touch. */
+.load { position: relative; display: flex; align-items: flex-end; gap: 5px; height: 96px; margin: 18px 0 14px; border-bottom: 1px solid var(--color-rule); }
+.load span { position: absolute; left: 0; right: 0; top: 0; padding-top: 3px; border-top: 2px dashed var(--color-muted); color: var(--color-muted); font-size: 0.8125rem; line-height: 1.2; }
+.load i { flex: 1; border-radius: 3px 3px 0 0; background: var(--color-accent); } .is-on .load i { animation: grow 0.5s calc(0.25s + var(--i) * 0.1s) var(--ease-out) backwards; }
+@keyframes grow { from { transform: scaleY(0); } } .load i { transform-origin: bottom; }
 .note li { display: flex; align-items: center; gap: 10px; min-height: 36px; color: var(--color-ink); } .note ul { margin-top: 8px; }
 .note .is-in, .note .is-out { transition: opacity 0.35s; } .note .is-out { opacity: 0; }
 

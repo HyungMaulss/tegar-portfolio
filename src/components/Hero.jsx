@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { profile } from '../data/profile';
-import { blur, contrast, offset, read } from '../lib/checks';
+import { contrast, offset, read } from '../lib/checks';
 import { hold, release, still } from '../lib/frame';
-import { Tick } from './Icons';
+import { Download, Tick } from './Icons';
 import './Hero.css';
 
 // The page arrives with bugs in it. It is then tested in front of the visitor: found, marked, fixed, tested again.
+// Each part has two bugs, and breaking the page again brings the ones not seen last time. Hero.css holds what they do.
 const PARTS = ['photo', 'name', 'text', 'button'];
-const ARRIVES_WITH = ['photo', 'name', 'button'];
+const ARRIVES_WITH = { photo: 'blur', name: 'swap', button: 'tilt' };
+const SETS = [{ photo: 'flip', name: 'drop', text: 'tiny', button: 'slip' }, { photo: 'blur', name: 'swap', text: 'pale', button: 'tilt' }];
 const [FIRST, LAST] = profile.name.split(' ');
 
 const css = (el) => getComputedStyle(el);
@@ -18,15 +20,38 @@ const rgb = (color) => {
     return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3);
 };
 
-// Each returns nothing when the part is right, or the number that shows it is wrong.
+// Each looks at what is painted and returns nothing when the part is right, or the bug it sees and its size.
 const CHECKS = {
-    photo: (hero) => blur(css(hero.querySelector('.hero__photo img')).filter) > 0.5 && 1,
-    name: (hero) => read([...hero.querySelectorAll('[data-piece]')].map((el) => ({ text: el.textContent, left: el.getBoundingClientRect().left }))) !== FIRST && 1,
-    text: (hero) => { const n = contrast(rgb(css(hero.querySelector('.hero__lead')).color), rgb(css(hero).backgroundColor)); return n < 4.5 && n; },
-    button: (hero) => { const o = offset(css(hero.querySelector('[data-part="button"]')).transform); return (o.angle > 0.5 || o.shift > 1) && o.angle; },
+    photo: (hero) => {
+        const turn = Math.abs(parseFloat(css(hero.querySelector('.hero__figure')).rotate)) || 0;
+        if (turn > 0.5) return ['flip', turn];
+        const coarse = [...hero.querySelectorAll('.hero__figure img')].find((img) => !css(img).clipPath.includes('100%') && img.naturalWidth < img.clientWidth / 2);
+        return coarse && ['blur', coarse.naturalWidth];
+    },
+    name: (hero) => {
+        const pieces = [...hero.querySelectorAll('[data-piece]')].map((el) => ({ text: el.textContent, left: el.getBoundingClientRect().left, top: el.getBoundingClientRect().top }));
+        const fall = Math.max(...pieces.map((p) => Math.abs(p.top - pieces[0].top)));
+        if (fall > 2) return ['drop', fall];
+        return read(pieces) !== FIRST && ['swap', 1];
+    },
+    text: (hero) => {
+        const lead = hero.querySelector('.hero__lead'), size = parseFloat(css(lead).fontSize) * (lead.getBoundingClientRect().width / lead.offsetWidth);
+        if (size < 12) return ['tiny', size];
+        const n = contrast(rgb(css(lead).color), rgb(css(hero).backgroundColor));
+        return n < 4.5 && ['pale', n];
+    },
+    button: (hero) => {
+        const o = offset(css(hero.querySelector('[data-part="button"]')).transform);
+        return o.angle > 0.5 ? ['tilt', o.angle] : o.shift > 1 && ['slip', o.shift];
+    },
 };
 
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+// Waits for the transitions themselves: on a busy computer they end later than their length says.
+const settled = async (el) => {
+    await pause(60);
+    await Promise.race([pause(1500), Promise.all(el.getAnimations({ subtree: true }).filter((a) => a.transitionProperty).map((a) => a.finished.catch(() => {})))]);
+};
 
 export default function Hero() {
     const { t, language } = useLanguage();
@@ -36,13 +61,14 @@ export default function Hero() {
     const root = useRef(null);
     const hurry = useRef(false); // the visitor moved on: finish without the show
     const busy = useRef(true);
-    const [bugs, setBugs] = useState(() => (document.getElementById('splash') && !still() && !location.hash ? ARRIVES_WITH : []));
+    const [bugs, setBugs] = useState(() => (document.getElementById('splash') && !still() && !location.hash ? ARRIVES_WITH : {})); // part: bug
+    const [smashed, setSmashed] = useState(0);
     const [run, setRun] = useState('run'); // run | broken | pass
-    const [rows, setRows] = useState({}); // part: { state: look | bug | ok, n, fixed }
+    const [rows, setRows] = useState({}); // part: { state: look | bug | ok, bug, fixed }
     const [sum, setSum] = useState(null); // { found, left, seconds }
 
     const words = useRef(null); // the current language, also in the middle of a run
-    const say = (id, n) => x.bugs[id].replace('{n}', n.toLocaleString(language, { maximumFractionDigits: 1 }));
+    const say = ([bug, n]) => x.bugs[bug].replace('{n}', n.toLocaleString(language, { maximumFractionDigits: n < 5 ? 1 : 0 }));
 
     const test = useCallback(async ({ quiet = false, from, gone = () => false } = {}) => {
         const hero = root.current, began = performance.now();
@@ -57,23 +83,24 @@ export default function Hero() {
         for (const id of PARTS) {
             mark(id, { state: 'look' });
             show(part(id), 'look', '', id === PARTS[0] ? from : undefined);
-            await wait(id === PARTS[0] ? 520 : 380);
-            let n = CHECKS[id](hero);
-            const fixed = !!n;
-            if (n) {
+            await wait(id === PARTS[0] ? 300 : 210);
+            let bug = CHECKS[id](hero);
+            const fixed = !!bug;
+            if (bug) {
                 found++;
-                mark(id, { state: 'bug', n });
-                show(part(id), 'bug', words.current.say(id, n));
-                await wait(520);
-                setBugs((list) => list.filter((b) => b !== id));
-                await pause(440); // the repair itself, then the same test again
-                n = CHECKS[id](hero);
+                mark(id, { state: 'bug', bug });
+                show(part(id), 'bug', words.current.say(bug));
+                await wait(300);
+                if (id === 'photo') await hero.querySelector('img').decode().catch(() => {}); // on a slow line it is blurred because it is still loading
+                setBugs((all) => ({ ...all, [id]: undefined }));
+                await settled(hero); // the repair itself, then the same test again
+                bug = CHECKS[id](hero);
             }
             if (gone()) return;
-            if (n) left++;
-            mark(id, n ? { state: 'bug', n } : { state: 'ok', fixed });
-            show(part(id), n ? 'bug' : 'ok', n ? words.current.say(id, n) : words.current.passed(fixed));
-            await wait(fixed ? 260 : 160);
+            if (bug) left++;
+            mark(id, bug ? { state: 'bug', bug } : { state: 'ok', fixed });
+            show(part(id), bug ? 'bug' : 'ok', bug ? words.current.say(bug) : words.current.passed(fixed));
+            await wait(fixed ? 120 : 70);
         }
         if (gone()) return;
         const b = part('button').getBoundingClientRect(), r = hero.getBoundingClientRect();
@@ -82,17 +109,17 @@ export default function Hero() {
         setSum({ found, left, seconds: (performance.now() - began) / 1000 });
         setRun(left ? 'broken' : 'pass');
         busy.current = false;
-        await wait(1100);
+        await wait(800);
         if (!gone() && !busy.current) release();
     }, []);
 
     useEffect(() => { words.current = { say, passed: (fixed) => (fixed ? x.fixed : x.passed) }; });
-    // Takes the four corners over from the splash once the font and the portrait are there.
+    // Takes the four corners over from the splash once the font and the small portrait are there.
     useEffect(() => {
         let gone = false;
         const splash = document.getElementById('splash'), html = document.documentElement;
-        const ready = Promise.all([document.fonts.ready, root.current.querySelector('img').decode().catch(() => {}), pause(splash ? Math.max(0, 750 - performance.now()) : 0)]);
-        Promise.race([ready, pause(2600)]).then(() => {
+        const ready = Promise.all([document.fonts.ready, root.current.querySelector('.hero__blur').decode().catch(() => {}), pause(splash ? Math.max(0, 600 - performance.now()) : 0)]);
+        Promise.race([ready, pause(2000)]).then(() => {
             if (gone) return;
             // The sections arrive after the browser has looked for the #section in the address, so go there now.
             if (splash && performance.getEntriesByType('navigation')[0]?.type === 'navigate') document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
@@ -112,9 +139,9 @@ export default function Hero() {
     const smash = async () => {
         if (busy.current) return;
         busy.current = true;
-        release(); setSum(null); setRows({}); setRun('broken'); setBugs(PARTS);
+        release(); setSum(null); setRows({}); setRun('broken'); setBugs(SETS[smashed % SETS.length]); setSmashed(smashed + 1);
         if (root.current.getBoundingClientRect().top < -60) window.scrollTo({ top: 0, behavior: 'smooth' });
-        await pause(1000);
+        await pause(800);
         test();
     };
 
@@ -122,7 +149,7 @@ export default function Hero() {
 
     return (
         <>
-            <section id="top" ref={root} className="hero" data-run={run} data-bug={bugs.join(' ')}>
+            <section id="top" ref={root} className="hero" data-run={run} data-bug={Object.values(bugs).filter(Boolean).join(' ')}>
                 <div className="container hero__in">
                     <div className="hero__text">
                         <h1>
@@ -133,17 +160,21 @@ export default function Hero() {
                             </span>
                         </h1>
                         <p className="hero__role">{h.role}</p>
-                        <p className="hero__lead" data-part="text">{h.title.join(' ')}</p>
+                        <p className="hero__lead" data-part="text" data-shape="under">{h.title.join(' ')}</p>
                         <div className="hero__cta">
-                            <a href="#projects" className="btn btn--ink" data-part="button" data-pad="8">{h.ctaWork}</a>
-                            <a href={profile.cv} download className="btn">{t.contact.cv}</a>
+                            <a href="#projects" className="btn btn--ink" data-part="button" data-shape="box" data-pad="7">{h.ctaWork}</a>
+                            <a href={profile.cv} download className="btn">{t.contact.cv}<Download /></a>
                         </div>
                         <p className="hero__status">{s.status}</p>
                     </div>
 
                     <div className="hero__photo">
-                        <img src={profile.photo} alt={h.photoAlt} width="760" height="928" fetchPriority="high" />
-                        <span className="hero__face" data-part="photo" data-pad="0" />
+                        <div className="hero__figure">
+                            <img src={profile.photo} alt={h.photoAlt} width="760" height="928" fetchPriority="high" />
+                            <img className="hero__blur" src={profile.photoSmall} alt="" width="760" height="928" />
+                            <span className="hero__face" data-part="photo" data-shape="ring" data-pad="0" />
+                        </div>
+                        {x.spots.map((label) => <span key={label} className="hero__spot" data-point={label} data-shape="ring" data-pad="0" />)}
                     </div>
 
                     <div className="report" role="group" aria-label={x.title}>
@@ -152,13 +183,13 @@ export default function Hero() {
                         <ul>
                             {PARTS.map((id) => {
                                 const row = rows[id] ?? {};
-                                return <li key={id} data-state={row.state}><Tick />{x.rows[id]}<em>{row.state === 'bug' ? say(id, row.n) : row.state === 'ok' ? (row.fixed ? x.fixed : x.passed) : ''}</em></li>;
+                                return <li key={id} data-state={row.state}><Tick />{x.rows[id]}<em>{row.state === 'bug' ? say(row.bug) : row.state === 'ok' ? (row.fixed ? x.fixed : x.passed) : ''}</em></li>;
                             })}
                         </ul>
                         <p className="report__sum" role="status">
                             {!sum ? x.running : sum.left ? x.left.replace('{n}', sum.left) : sum.found ? x.done.replace('{n}', sum.found).replace('{s}', sum.seconds.toLocaleString(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 })) : x.clean}
                         </p>
-                        <button type="button" className="btn" aria-disabled={!sum} onClick={smash}>{x.smash}</button>
+                        <button type="button" className="btn" aria-disabled={!sum} onClick={smash}>{smashed ? x.again : x.smash}</button>
                     </div>
                 </div>
             </section>
@@ -166,7 +197,7 @@ export default function Hero() {
             {/* The four facts a recruiter scans for, right under the first screen. */}
             <dl className="container facts" aria-label={t.factsLabel}>
                 {t.facts.map(([label, value]) => (
-                    <div key={label} data-point="" data-pad="16"><dt>{label}</dt><dd>{value.replaceAll(' · ', ', ')}</dd></div>
+                    <div key={label} data-point="" data-shape="under" data-pad="10"><dt>{label}</dt><dd>{value.replaceAll(' · ', ', ')}</dd></div>
                 ))}
             </dl>
         </>

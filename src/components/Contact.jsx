@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { profile } from '../data/profile';
-import { Tick } from './Icons';
+import { Download, Tick } from './Icons';
 import Rise from './Rise';
 import './Contact.css';
 
@@ -35,7 +35,7 @@ export default function Contact({ read }) {
             <div className="container">
                 <div className="contact__top">
                     <div>
-                        <h2 id="contact-h"><Rise text={t.site.close} /></h2>
+                        <h2 id="contact-h"><Rise text={t.site.close} how="scan" /></h2>
                         <p className="lead">{c.body}</p>
                     </div>
                     <div className="contact__read">
@@ -47,7 +47,7 @@ export default function Contact({ read }) {
                 <p className="contact__mail"><a href={`mailto:${profile.email}`} data-check="" data-pad="14">{profile.email}</a></p>
                 <div className="contact__actions">
                     <button type="button" className="btn btn--ink" onClick={copy}>{status === 'copied' ? c.copied : c.copy}</button>
-                    <a href={profile.cv} download className="btn">{c.cv}</a>
+                    <a href={profile.cv} download className="btn">{c.cv}<Download /></a>
                 </div>
                 <p className="contact__status" role="status">{status === 'failed' ? c.copyFailed : ''}</p>
 

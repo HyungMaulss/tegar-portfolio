@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { contrast, offset, blur, read } from './checks.js';
+import { contrast, offset, read } from './checks.js';
 
 test('contrast matches the WCAG reference values', () => {
     assert.equal(contrast([0, 0, 0], [255, 255, 255]).toFixed(1), '21.0');
@@ -14,11 +14,6 @@ test('offset reads tilt and shift, and nothing from an untouched element', () =>
     assert.equal(got.angle.toFixed(1), '8.0');
     assert.equal(got.shift, 5);
     assert.deepEqual(offset('none'), { angle: 0, shift: 0 });
-});
-
-test('blur reads pixels and treats no filter as sharp', () => {
-    assert.equal(blur('blur(14px)'), 14);
-    assert.equal(blur('none'), 0);
 });
 
 test('read finds the typo a visitor sees, not the order in the document', () => {

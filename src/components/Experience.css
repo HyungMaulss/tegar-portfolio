@@ -12,10 +12,13 @@
 .job:first-child h3 { font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem); letter-spacing: -0.028em; line-height: 1.1; }
 .job__company { color: var(--color-ink); font-weight: 500; margin-top: 4px; }
 .job__summary { max-width: 50ch; margin-top: 12px; }
-.job__tags { width: fit-content; margin-top: 10px; padding-bottom: 3px; color: var(--color-muted); font-size: var(--text-sm); background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0 2.5px no-repeat; transition: background-size 0.6s var(--ease-out), color var(--dur-short); }
+.job__tags { margin-top: 10px; color: var(--color-muted); font-size: var(--text-sm); transition: color var(--dur-short); }
+.job__tags span { padding-bottom: 3px; background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0 2.5px no-repeat; transition: background-size 0.3s var(--ease-out); }
 @media (hover: hover) {
   .job:hover h3 { translate: 6px 0; }
-  .job:hover .job__tags { background-size: 100% 2.5px; color: var(--color-ink); }
+  /* His tools are ticked off one by one, and the job is checked again. */
+  .job:hover .job__tags { color: var(--color-ink); } .job:hover .job__tags span { background-size: calc(100% - 0.5em) 2.5px; transition-delay: calc(var(--i) * 0.13s); } .job:hover .job__tags span:last-child { background-size: 100% 2.5px; }
+  .job:hover > .tick { animation: recheck 0.5s var(--spring); } .job:hover .tick__ok { animation: redraw 0.45s 0.12s ease-out backwards; }
 }
 @media (max-width: 959px) {
   .work__grid { display: block; }
@@ -25,3 +28,5 @@
   .job__when { padding: 0 0 4px; }
   .job__when span { display: inline; } .job__when span::before { content: ", "; }
 }
+@keyframes recheck { 40% { scale: 1.35; } }
+@keyframes redraw { from { stroke-dashoffset: 1; } }

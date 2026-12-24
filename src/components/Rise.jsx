@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef } from 'react';
 
-// Display text whose words rise in when it comes into view.
-export default function Rise({ text }) {
+// Display text that makes an entrance when it comes into view. `how`: scan, cross or break; words rise without one.
+export default function Rise({ text, how }) {
     const ref = useRef(null);
 
     useEffect(() => {
@@ -11,7 +11,7 @@ export default function Rise({ text }) {
     }, []);
 
     return (
-        <span ref={ref} className="rise">
+        <span ref={ref} className={`rise ${how ? `rise--${how}` : ''}`}>
             {text.split(' ').map((word, i, all) => <Fragment key={i}><span style={{ '--i': i }}>{word}</span>{i < all.length - 1 && ' '}</Fragment>)}
         </span>
     );

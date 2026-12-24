@@ -20,7 +20,7 @@ export default function Experience() {
                                 <h3>{job.role}</h3>
                                 <p className="job__company">{job.company}</p>
                                 <p className="job__summary">{job.summary}</p>
-                                <p className="job__tags">{job.tags.join(', ')}</p>
+                                <p className="job__tags">{job.tags.map((tag, i, all) => <span key={tag} style={{ '--i': i }}>{tag}{i < all.length - 1 && ', '}</span>)}</p>
                             </div>
                         </li>
                     ))}

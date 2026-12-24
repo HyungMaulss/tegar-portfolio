@@ -6,10 +6,17 @@
 .contact h2 { max-width: 17ch; font-size: clamp(2.25rem, 1rem + 4vw, 4.25rem); letter-spacing: -0.035em; }
 .contact .lead { margin-top: 20px; }
 .contact__mail { max-width: none; margin-top: clamp(56px, 7vw, 96px); font-size: clamp(1.25rem, 0.36rem + 4vw, 3.625rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
-.contact__mail a { position: relative; color: var(--color-ink); text-decoration: none; }
+/* Pointing at the address selects it, the way you would to copy it. */
+.contact__mail a { position: relative; color: var(--color-ink); text-decoration: none; background: linear-gradient(color-mix(in oklab, var(--green) 55%, var(--navy)) 0 0) 0 50% / 0 100% no-repeat; transition: background-size 0.55s cubic-bezier(0.5, 0, 0.2, 1); }
+@media (hover: hover) { .contact__mail a:hover { background-size: 100% 100%; } }
 .contact__mail a::after { content: ""; position: absolute; inset: -10px 0; }
 .contact__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: 60px; }
 .contact__status { min-height: 1.62em; margin-top: 10px; }
 .contact__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-xl); margin-top: clamp(56px, 7vw, 96px); padding-right: 170px; } /* room for the chat button */
 .contact__foot ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
 @media (max-width: 959px) { .contact__top { grid-template-columns: 1fr; gap: var(--space-lg); } .contact__read ul { display: grid; grid-template-columns: 1fr 1fr; } .contact__foot { padding: 0 0 76px; } }
+/* The last sheet opens to full width as it comes up. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .contact { animation: open linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  @keyframes open { from { clip-path: inset(0 9% 0 9% round 72px 72px 0 0); } to { clip-path: inset(0 round 28px 28px 0 0); } }
+} }

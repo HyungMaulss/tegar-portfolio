@@ -8,15 +8,16 @@ import Rise from './Rise';
 import './Approach.css';
 
 // One bug in an example shop, followed through three rounds. Each beat is [round, how long it stays, in ms]; Demo.jsx draws it.
-const BEATS = [[0, 900], [0, 900], [0, 900], [0, 1300], [0, 3000], [1, 1000], [1, 1500], [1, 2400], [1, 2400], [2, 900], [2, 900], [2, 1000], [2, 900], [2, 0]];
-const STARTS = [0, 5, 9], ENDS = [4, 8, 13], LAST = BEATS.length - 1;
+const BEATS = [[0, 600], [0, 750], [0, 750], [0, 900], [0, 2600], [1, 800], [1, 1200], [1, 1900], [1, 1700], [1, 2800], [2, 1700], [2, 800], [2, 750], [2, 850], [2, 750], [2, 0]];
+const STARTS = [0, 5, 10], ENDS = [4, 9, 15], LAST = BEATS.length - 1;
+const STILL = [4, 8, LAST]; // the one picture that says most about each round, for people who asked for less motion
 
 export default function Approach() {
     const { t } = useLanguage();
     const s = t.site;
     const d = t.demo;
     const stage = useRef(null);
-    const [beat, setBeat] = useState(() => (still() ? ENDS[0] : 0));
+    const [beat, setBeat] = useState(() => (still() ? STILL[0] : 0));
     const [playing, setPlaying] = useState(() => !still());
     const [seen, setSeen] = useState(false);
     const round = BEATS[beat][0];
@@ -34,13 +35,13 @@ export default function Approach() {
         return () => clearTimeout(next);
     }, [beat, playing, seen, over]);
 
-    const open = (i) => { setBeat(still() ? ENDS[i] : STARTS[i]); setPlaying(!still()); };
+    const open = (i) => { setBeat(still() ? STILL[i] : STARTS[i]); setPlaying(!still()); };
     const control = () => { if (over) open(0); else setPlaying(!playing); };
 
     return (
         <section id="approach" className="section" aria-labelledby="test-h">
             <div className="container">
-                <h2 id="test-h"><Rise text={s.approach} /></h2>
+                <h2 id="test-h"><Rise text={s.approach} how="scan" /></h2>
                 <p className="lead test__lead">{s.approachLead}</p>
 
                 <div className="test__grid">

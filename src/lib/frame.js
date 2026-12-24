@@ -1,11 +1,12 @@
 // The one inspection frame of the page. It springs from thing to thing and takes the shape of each: the splash hands it
 // over, the opening test steers it, then it follows what is being read ([data-check]) and what the pointer is on
-// ([data-check], [data-point]). The attribute's value, if any, is the label it shows.
+// ([data-check], [data-point]). The attribute's value, if any, is the label it shows; data-shape is the form it takes
+// there (ring, box, under, or corners without one). On a picture with the shape "lens" it becomes a magnifying glass.
 let api = null;
 export const hold = (el, state, label = '', from) => api?.hold(el, state, label, from);
 export const release = () => api?.hold(null);
 
-const STIFF = 270, DAMP = 28;
+const STIFF = 420, DAMP = 38, LENS = 176, ZOOM = 1.9;
 export const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function mountFrame(el) {
@@ -14,7 +15,8 @@ export function mountFrame(el) {
     let held = null, pointed = null, reading = null, target = null, raf = 0, last = 0, mx = 0, my = 0;
 
     const box = (r, pad) => { const p = page.getBoundingClientRect(); return [r.left - p.left - pad, r.top - p.top - pad, r.width + 2 * pad, r.height + 2 * pad]; };
-    const goal = () => box(target.getBoundingClientRect(), Number(target.dataset.pad ?? 10));
+    const lens = () => target === pointed && target?.dataset.shape === 'lens';
+    const goal = () => (lens() ? box({ left: mx - LENS / 2, top: my - LENS / 2, width: LENS, height: LENS }, 0) : box(target.getBoundingClientRect(), Number(target.dataset.pad ?? 10)));
     const wake = () => { if (!raf && target) { last = performance.now(); raf = requestAnimationFrame(step); } };
 
     function step(t) {
@@ -30,7 +32,12 @@ export function mountFrame(el) {
         if (!moving) { now.splice(0, 4, ...to); speed.fill(0); }
         el.style.translate = `${now[0]}px ${now[1]}px`;
         el.style.width = `${Math.max(0, now[2])}px`; el.style.height = `${Math.max(0, now[3])}px`;
-        if (moving) wake();
+        if (lens()) { // the same picture, larger, moved so that the glass shows what lies under its middle
+            const r = box(target.querySelector('img').getBoundingClientRect(), 0);
+            el.style.backgroundSize = `${r[2] * ZOOM}px ${r[3] * ZOOM}px`;
+            el.style.backgroundPosition = [0, 1].map((i) => `${now[i + 2] / 2 - (now[i] + now[i + 2] / 2 - r[i]) * ZOOM}px`).join(' ');
+        }
+        if (moving || held) wake(); // what is being repaired moves under it
     }
 
     function go(from) {
@@ -44,6 +51,9 @@ export function mountFrame(el) {
             if (text) tag.textContent = text;
             el.classList.toggle('has-label', !!text);
             el.dataset.side = target.dataset.side ?? ''; // where the label has room
+            const glass = target.dataset.shape === 'lens';
+            el.dataset.shape = glass && !lens() ? '' : target.dataset.shape ?? '';
+            el.style.backgroundImage = lens() ? `url(${target.querySelector('img').currentSrc})` : '';
             wake();
         }
         el.classList.toggle('is-on', !!target);
@@ -69,7 +79,7 @@ export function mountFrame(el) {
         if (e.pointerType !== 'mouse' || (e.clientX === mx && e.clientY === my)) return; // Chrome repeats moves while scrolling
         mx = e.clientX; my = e.clientY;
         const next = e.target.closest?.('[data-check], [data-point]') ?? null;
-        if (next !== pointed) { pointed = next; go(); }
+        if (next !== pointed) { pointed = next; go(); } else if (lens()) wake();
     };
     const onLeave = () => { pointed = null; go(); };
     const resized = new ResizeObserver(() => { wake(); onScroll(); });

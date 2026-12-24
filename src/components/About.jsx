@@ -16,7 +16,7 @@ export default function About() {
     return (
         <section id="about" className="section about" aria-labelledby="about-h">
             <div className="container">
-                <h2 id="about-h" className="about__say"><Rise text={a.title.join(' ')} /></h2>
+                <h2 id="about-h" className="about__say"><Rise text={a.title.join(' ')} how="break" /></h2>
                 <div className="about__grid">
                     <div className="about__text">
                         <p className="lead">{a.p1}</p>
@@ -30,7 +30,7 @@ export default function About() {
                                     <dt>{t.skills.groups[g.key]}</dt>
                                     <dd>
                                         {g.tools.map(({ name }) => (
-                                            <button key={name} type="button" className="tool fill" aria-pressed={name === picked}
+                                            <button key={name} type="button" className="tool" aria-pressed={name === picked}
                                                 onClick={() => setPicked(name)} onPointerEnter={(e) => e.pointerType === 'mouse' && setPicked(name)}>{name}</button>
                                         ))}
                                     </dd>

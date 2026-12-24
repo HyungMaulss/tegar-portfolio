@@ -2,26 +2,36 @@
 .hero { position: relative; isolation: isolate; background: var(--color-field); color: var(--color-ink-2); border-radius: 0 0 28px 28px; overflow: clip; transition: background-color 0.4s; }
 .hero[data-run='broken'] { background: var(--color-field-bug); }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-field-ok); clip-path: circle(0 at var(--wx, 20%) var(--wy, 60%)); }
-.hero[data-run='pass']::before { clip-path: circle(150vmax at var(--wx, 20%) var(--wy, 60%)); transition: clip-path 1.3s cubic-bezier(0.5, 0, 0.2, 1); }
+.hero[data-run='pass']::before { clip-path: circle(150vmax at var(--wx, 20%) var(--wy, 60%)); transition: clip-path 1s cubic-bezier(0.5, 0, 0.2, 1); }
 .hero__in { position: relative; min-height: clamp(660px, 100svh, 940px); display: flex; align-items: center; padding-top: var(--nav-h); }
 .hero__text { position: relative; z-index: 2; width: min(50%, 610px); padding-bottom: 3svh; }
 .hero h1 { font-size: clamp(3.5rem, 8.2vw, 7.75rem); line-height: 0.96; letter-spacing: -0.045em; margin-left: -0.04em; }
 .hero__word { display: block; width: max-content; }
-.hero__word [data-piece] { display: inline-block; transition: translate 0.36s var(--ease-out); }
+.hero__word [data-piece] { display: inline-block; transform-origin: 10% 90%; transition: translate 0.42s var(--ease-out), rotate 0.42s var(--spring); }
 .hero__role { margin-top: 26px; color: var(--color-ink); font-size: clamp(1.375rem, 1rem + 1.1vw, 1.875rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
-.hero__lead { width: fit-content; max-width: 36ch; margin-top: 10px; font-size: clamp(1.0625rem, 0.9rem + 0.5vw, 1.25rem); line-height: 1.5; text-wrap: balance; transition: color 0.36s; }
+.hero__lead { width: fit-content; max-width: 36ch; margin-top: 10px; font-size: clamp(1.0625rem, 0.9rem + 0.5vw, 1.25rem); line-height: 1.5; text-wrap: balance; transform-origin: 0 0; transition: color 0.36s, scale 0.42s var(--spring); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: 32px; }
-.hero__cta .btn { transition: color 0.25s, transform 0.36s var(--ease-out); }
+.hero__cta .btn { transition: color 0.25s, transform 0.42s var(--spring); }
 .hero__status { margin-top: 20px; font-size: var(--text-sm); }
 .hero__photo { position: absolute; right: calc(var(--gutter) + clamp(56px, 8.4vw, 124px)); bottom: 0; height: min(calc(100% - var(--nav-h) - 14px), 800px); aspect-ratio: 760 / 928; max-width: 50%; }
-.hero__photo img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; transition: filter 0.36s; }
-.hero__face { position: absolute; left: 24%; right: 24%; top: 1%; height: 46%; }
+.hero__figure { position: relative; height: 100%; transition: rotate 0.42s var(--spring); }
+.hero__photo img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; clip-path: inset(0); transition: clip-path 0.4s cubic-bezier(0.5, 0, 0.3, 1); }
+/* The blurred portrait is a tiny second picture: a blur filter this size makes phones stutter. The sharp one is drawn over it, top to bottom. */
+.hero__photo .hero__blur { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); }
+.hero__face { position: absolute; left: 28%; top: 0; width: 44%; aspect-ratio: 1; }
+/* What the pointer finds on the portrait: the glasses, the shirt and the watch. */
+.hero__spot { position: absolute; left: 38%; top: 6%; width: 24%; aspect-ratio: 1; }
+.hero__spot:nth-child(3) { left: 57%; top: 27%; width: 19%; } .hero__spot:nth-child(4) { left: 41%; top: 56%; width: 15%; }
 
-/* The four bugs. */
-.hero[data-bug~='photo'] img { filter: blur(13px); }
-.hero[data-bug~='name'] [data-piece]:nth-child(2) { translate: 0.341em; } .hero[data-bug~='name'] [data-piece]:nth-child(3) { translate: -0.518em; }
-.hero[data-bug~='text'] .hero__lead { color: color-mix(in oklab, var(--color-ink) 22%, var(--color-field)); }
-.hero[data-bug~='button'] .btn--ink { transform: translate(16px, 14px) rotate(-8deg); }
+/* The bugs: two for each part, named as in Hero.jsx. */
+.hero[data-bug~='blur'] .hero__figure img { clip-path: inset(0 0 100% 0); } .hero[data-bug~='blur'] .hero__figure .hero__blur { clip-path: inset(0); }
+.hero[data-bug~='flip'] .hero__figure { rotate: 180deg; }
+.hero[data-bug~='swap'] [data-piece]:nth-child(2) { translate: 0.341em; } .hero[data-bug~='swap'] [data-piece]:nth-child(3) { translate: -0.518em; }
+.hero[data-bug~='drop'] [data-piece]:nth-child(3) { translate: 0.06em 0.2em; rotate: 38deg; }
+.hero[data-bug~='tiny'] .hero__lead { scale: 0.42; }
+.hero[data-bug~='pale'] .hero__lead { color: color-mix(in oklab, var(--color-ink) 22%, var(--color-field)); }
+.hero[data-bug~='tilt'] .btn--ink { transform: translate(16px, 14px) rotate(-8deg); }
+.hero[data-bug~='slip'] .btn--ink { transform: translate(64px, 38px); }
 
 .report { position: absolute; z-index: 3; right: var(--gutter); bottom: clamp(24px, 6svh, 56px); width: 312px; padding: 20px; border-radius: var(--radius-card); background: var(--color-paper-hi); box-shadow: var(--shadow-sheet); font-size: var(--text-sm); }
 .report__head { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
@@ -43,9 +53,15 @@
   .hero__text { width: auto; padding: 0; }
   .hero__role { margin-top: 18px; }
   .hero__cta { margin-top: 24px; }
+  .hero__figure { height: auto; } .hero__photo img { height: auto; }
   .hero__photo { position: relative; right: auto; width: min(100%, 460px); max-width: none; height: auto; margin: 26px auto 0; }
   .report { position: relative; right: auto; bottom: auto; width: min(100%, 420px); margin: -84px auto 28px; }
   .facts { grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
 }
 @media (min-width: 600px) and (max-width: 959px) { .hero__word { display: inline-block; } }
-@media (max-width: 430px) { .hero__cta { gap: 8px; } .hero__cta .btn { flex: 1 1 auto; padding: 0 16px; } }
+/* Leaving the first screen, the portrait stays behind a little. */
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: scroll()) {
+  .hero__photo { animation: stay linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  @keyframes stay { to { translate: 0 90px; } }
+} }
+@media (max-width: 430px) { .hero__cta { gap: 8px; } .hero__cta svg { display: none; } .hero__cta .btn { flex: 1 1 auto; padding: 0 16px; } }

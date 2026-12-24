@@ -17,7 +17,7 @@ export default function Projects() {
     return (
         <section id="projects" className="section" aria-labelledby="projects-h">
             <div className="container">
-                <h2 id="projects-h"><Rise text={s.projects} /></h2>
+                <h2 id="projects-h"><Rise text={s.projects} how="cross" /></h2>
 
                 <ul className="shots">
                     {PRODUCTS.map(find).map((item, i) => {
@@ -29,8 +29,8 @@ export default function Projects() {
                                 <div className="shot__img">
                                     {/* The picture repeats the text link beside it, so only the pointer needs it. */}
                                     {to
-                                        ? <a className="shot__pic" href={to} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" data-check={live ? s.live : s.code} data-side="in">{img}</a>
-                                        : <div className="shot__pic" data-check={s.private} data-side="in">{img}</div>}
+                                        ? <a className="shot__pic" href={to} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" data-check={live ? s.live : s.code} data-shape="lens">{img}</a>
+                                        : <div className="shot__pic" data-check={s.private} data-shape="lens">{img}</div>}
                                 </div>
                                 <div className="shot__text">
                                     <h3>{item.title}</h3>
@@ -55,11 +55,11 @@ export default function Projects() {
                     </div>
                     <ul className="suites__list">
                         {sourceIds.map(find).map((item) => (
-                            <li key={item.id} data-point="" data-pad="6">
+                            <li key={item.id} data-point="" data-shape="box" data-pad="5">
                                 <CodeLink id={item.id} className="suite fill">
                                     <strong>{item.title}</strong>
                                     <span>{item.desc}</span>
-                                    <em>{s.readCode}</em>
+                                    <em><span>{s.readCode}</span><span aria-hidden="true">{s.runCode}</span></em>
                                 </CodeLink>
                             </li>
                         ))}

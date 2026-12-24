@@ -28,8 +28,8 @@ src/
   lib/
     chatbot.js       closed-domain intent matcher: answers are built only from the data above
     chatbot.test.js  intent + off-topic refusal tests
-    checks.js        the tests the page runs on itself: contrast, tilt, blur, spelling (+ checks.test.js)
-    frame.js         the inspection frame that follows the opening test, the reader and the pointer
+    checks.js        the tests the page runs on itself: contrast, tilt, spelling (+ checks.test.js)
+    frame.js         the inspection frame that follows the opening test, the reader and the pointer; becomes a ring, box, line or magnifier
     hover.js         tells button fills where the pointer came in
     spread.js        the page change that spreads from the pressed control (theme, language, code pages)
   components/        one component + one CSS file per section (Logo.jsx is the traced brand logo)

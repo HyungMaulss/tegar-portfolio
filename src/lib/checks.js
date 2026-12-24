@@ -18,8 +18,5 @@ export function offset(transform) {
     return { angle: Math.abs((Math.atan2(m[1], m[0]) * 180) / Math.PI), shift: Math.hypot(m[4], m[5]) };
 }
 
-// Pixels of blur in a computed `filter`.
-export const blur = (filter) => Number(/blur\(([\d.]+)px\)/.exec(filter)?.[1] ?? 0);
-
 // The word as a reader sees it: pieces in the order they stand, whatever their order in the document.
 export const read = (pieces) => [...pieces].sort((a, b) => a.left - b.left).map((p) => p.text).join('');
