@@ -1,11 +1,15 @@
 .work__grid { display: grid; grid-template-columns: 3.4fr 8.6fr; gap: var(--space-xl); }
-.work h2 { align-self: start; position: sticky; top: 120px; max-width: 9ch; }
+.section.work { padding-top: var(--space-3xl); }
+.work__side { align-self: start; position: sticky; top: 120px; } .work h2 { max-width: 9ch; }
+/* The counter: month and year are reels that roll to the job being read. */
+.since { margin-top: 36px; color: var(--color-accent); font-size: clamp(3.5rem, 7.4vw, 6.75rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.since__reel { display: block; height: 1.08em; overflow: hidden; } .since__reel b { display: block; height: 1.08em; font-weight: inherit; }
+.since__reel > span { display: block; translate: 0 calc(var(--at) * -1.08em); transition: translate 0.8s var(--ease-out); } .since__reel + .since__reel > span { transition-delay: 0.09s; }
 .job { position: relative; display: grid; grid-template-columns: 132px 1fr; gap: 0 28px; padding: 28px 24px 34px 68px; }
 .job > .tick { position: absolute; z-index: 1; left: 22px; top: 33px; background: var(--color-paper); border-radius: 50%; }
-.job::before, .job::after { content: ""; position: absolute; left: 32px; top: 44px; width: 2px; height: 100%; background: var(--color-rule); }
-.job::after { background: var(--color-accent); transform: scaleY(0); transform-origin: top; transition: transform 0.9s 0.15s var(--ease-out); }
-.job.is-ok::after { transform: none; }
-.job:last-child::before, .job:last-child::after { height: 0; }
+.job::before, .job__rail { content: ""; position: absolute; left: 32px; top: 44px; width: 2px; height: 100%; background: var(--color-rule); }
+.job__rail { background: var(--color-accent); transform-origin: top; }
+.job:last-child::before, .job:last-child .job__rail { height: 0; }
 .job__when { padding-top: 5px; color: var(--color-muted); font-size: var(--text-sm); line-height: 1.5; }
 .job__when span { display: block; }
 .job h3 { transition: translate 0.5s var(--ease-out); }
@@ -22,9 +26,10 @@
 }
 @media (max-width: 959px) {
   .work__grid { display: block; }
-  .work h2 { position: static; margin-bottom: 24px; }
+  .work__side { display: contents; } .work h2 { margin-bottom: 8px; }
+  .since { position: sticky; top: 0; z-index: 2; display: flex; gap: 0.24em; margin: calc(-1 * var(--nav-h)) calc(-1 * var(--space-xs)) 12px; padding: calc(var(--nav-h) + 10px) var(--space-xs) 10px; background: var(--color-paper); font-size: 2.75rem; } .work h2 { position: relative; z-index: 3; }
   .job { grid-template-columns: 1fr; padding: 22px 12px 26px 44px; }
-  .job > .tick { left: 8px; top: 25px; } .job::before, .job::after { left: 18px; top: 36px; }
+  .job > .tick { left: 8px; top: 25px; } .job::before, .job__rail { left: 18px; top: 36px; }
   .job__when { padding: 0 0 4px; }
   .job__when span { display: inline; } .job__when span::before { content: ", "; }
 }

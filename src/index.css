@@ -75,16 +75,12 @@
 /* Display text: words rise when the heading arrives. */
 .rise > span { display: inline-block; transition: transform 0.75s var(--ease-out), clip-path 0.75s var(--ease-out); transition-delay: calc(min(var(--i), 9) * 0.045s); }
 .rise:not(.is-in) > span { transform: translateY(0.75em); clip-path: inset(-20% -20% 100%); } .rise.is-in > span { clip-path: inset(-20%); }
-/* The other entrances: a scan that uncovers the line, words that close in from above and below, and a last word that breaks. */
+/* The other entrances: a scan that uncovers the line and words that close in from above and below. */
 .rise--scan { position: relative; display: inline-block; }
 .rise--scan > span, .rise--scan:not(.is-in) > span { transform: none; clip-path: none; }
 .rise--scan { clip-path: inset(-20% -2% -20% 0); transition: clip-path 0.9s cubic-bezier(0.5, 0, 0.2, 1); } .rise--scan:not(.is-in) { clip-path: inset(-20% 100% -20% 0); }
 .rise--scan::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(100% - 1px); width: 4px; border-radius: 4px; background: var(--color-accent); opacity: 0; transition: left 0.9s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.3s 0.75s; } .rise--scan:not(.is-in)::after { left: 0; opacity: 1; }
 .rise--cross:not(.is-in) > span:nth-child(odd) { transform: translateY(-0.8em); clip-path: inset(100% -20% -20%); }
-.rise--break > span:last-child { transform-origin: 4% 82%; } .rise--break.is-in > span:last-child { animation: break 1.9s 0.9s both; }
-.rise--break.is-in > span:last-child:hover { animation: break-again 1.9s both; }
-@keyframes break { 0%, 100% { rotate: 0deg; } 14% { rotate: 17deg; } 24% { rotate: 9deg; } 34%, 66% { rotate: 13deg; } 82% { rotate: -2deg; } }
-@keyframes break-again { 0%, 100% { rotate: 0deg; } 14% { rotate: 17deg; } 24% { rotate: 9deg; } 34%, 66% { rotate: 13deg; } 82% { rotate: -2deg; } }
 .btn:disabled { opacity: 0.55; transform: none; }
 /* The download arrow drops into its tray and the next one follows. */
 .btn:hover svg path:nth-child(-n+2) { animation: drop 0.6s cubic-bezier(0.5, 0, 0.2, 1); }

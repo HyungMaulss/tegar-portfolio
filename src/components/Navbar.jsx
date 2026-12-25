@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { ThemeToggle, LanguageSwitch } from './Toggles';
 import { Menu, Close, Tick } from './Icons';
+import { onScroll } from '../lib/scroll';
 import DownloadMenu from './DownloadMenu';
 import Logo from './Logo';
 import './Navbar.css';
@@ -17,12 +18,7 @@ export default function Navbar({ read, onRead }) {
     const [scrolled, setScrolled] = useState(false);
     const [here, setHere] = useState('');
 
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 64);
-        onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
-    }, []);
+    useEffect(() => onScroll(() => setScrolled(window.scrollY > 64)), []);
 
     // Tells the reader which section they are in.
     useEffect(() => {

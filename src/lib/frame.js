@@ -2,6 +2,8 @@
 // over, the opening test steers it, then it follows what is being read ([data-check]) and what the pointer is on
 // ([data-check], [data-point]). The attribute's value, if any, is the label it shows; data-shape is the form it takes
 // there (ring, box, under, or corners without one). On a picture with the shape "lens" it becomes a magnifying glass.
+import { onScroll } from './scroll';
+
 let api = null;
 export const hold = (el, state, label = '', from) => api?.hold(el, state, label, from);
 export const release = () => api?.hold(null);
@@ -60,9 +62,7 @@ export function mountFrame(el) {
     }
 
     // What the reader has in front of them, and which items they have come past.
-    let queued = 0;
     const look = () => {
-        queued = 0;
         const eye = innerHeight * 0.46;
         let best = null, near = Infinity;
         page.querySelectorAll('[data-check]').forEach((it) => {
@@ -74,7 +74,8 @@ export function mountFrame(el) {
         });
         if (best !== reading) { reading = best; go(); }
     };
-    const onScroll = () => { if (pointed) { pointed = null; go(); } queued ||= requestAnimationFrame(look); };
+    let y = scrollY;
+    const stop = onScroll(() => { if (pointed && scrollY !== y) { pointed = null; go(); } y = scrollY; look(); });
     const onMove = (e) => {
         if (e.pointerType !== 'mouse' || (e.clientX === mx && e.clientY === my)) return; // Chrome repeats moves while scrolling
         mx = e.clientX; my = e.clientY;
@@ -82,16 +83,15 @@ export function mountFrame(el) {
         if (next !== pointed) { pointed = next; go(); } else if (lens()) wake();
     };
     const onLeave = () => { pointed = null; go(); };
-    const resized = new ResizeObserver(() => { wake(); onScroll(); });
+    const resized = new ResizeObserver(wake);
 
     api = { hold(target, state, label, from) { held = target && { el: target, state, label }; go(from); } };
     resized.observe(page);
-    window.addEventListener('scroll', onScroll, { passive: true });
     page.addEventListener('pointermove', onMove, { passive: true });
     page.addEventListener('pointerleave', onLeave);
     return () => {
-        api = null; cancelAnimationFrame(raf); cancelAnimationFrame(queued); resized.disconnect();
-        window.removeEventListener('scroll', onScroll);
+        api = null; cancelAnimationFrame(raf); resized.disconnect();
+        stop();
         page.removeEventListener('pointermove', onMove);
         page.removeEventListener('pointerleave', onLeave);
     };

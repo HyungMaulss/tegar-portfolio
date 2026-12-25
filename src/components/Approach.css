@@ -1,5 +1,13 @@
 .test__lead { margin-top: 18px; }
-.test__grid { display: grid; grid-template-columns: 4fr 8.4fr; gap: var(--space-2xl); align-items: stretch; margin-top: clamp(40px, 4.5vw, 64px); }
+.test__view { display: grid; grid-template: "head head" auto "steps stage" 1fr "run run" auto / 4fr 8.4fr; column-gap: var(--space-2xl); }
+.test__head { grid-area: head; margin-bottom: clamp(40px, 4.5vw, 64px); } .test__steps { grid-area: steps; } .test__stage { grid-area: stage; } .test__run { grid-area: run; }
+/* Pinned: the view fills the screen and stays while the track behind it passes. */
+.test.is-pinned { padding-top: var(--space-2xl); } .is-pinned .test__track { height: calc(100svh + 1700px); }
+.is-pinned .test__view { position: sticky; top: 0; height: 100svh; padding-top: calc(var(--nav-h) + 20px); padding-bottom: 20px; grid-template: "head stage" auto "steps stage" 1fr "run stage" auto / 4.4fr 8fr; }
+.is-pinned .test__head { margin-bottom: 0; } .is-pinned .test__head h2 { font-size: clamp(1.75rem, 1rem + 1.7vw, 2.75rem); } .is-pinned .test__lead { margin-top: 10px; font-size: var(--text-md); }
+.is-pinned .test__run { margin-top: 0; } .is-pinned .demo { min-height: 0; padding-block: 24px; } .is-pinned .test__bar { display: none; } /* the steps beside it say the same */
+@media (min-width: 1400px) and (min-height: 760px) { .is-pinned :is(.app, .side) { zoom: 1.15; } }
+@media (max-height: 800px) { .is-pinned .step { padding-block: 10px 16px; font-size: var(--text-sm); } .is-pinned .test__run { display: none; } }
 .test__steps { display: grid; gap: var(--space-xs); align-content: center; }
 /* Each round is a button that plays it. The bar at its foot is how far along it is. */
 .step { position: relative; display: grid; grid-template-columns: 22px 1fr; gap: 4px 14px; width: 100%; padding: 20px 16px 24px; text-align: left; }
@@ -13,7 +21,7 @@
 .test__control { min-height: 44px; padding: 0 18px; background: var(--color-paper-hi); font-size: var(--text-sm); }
 .test__run { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-lg); margin-top: var(--space-lg); font-variant-numeric: tabular-nums; }
 @media (max-width: 1099px) {
-  .test__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-  .test__steps { order: 2; }
+  .test__view { grid-template: "head" auto "stage" auto "steps" auto "run" auto / minmax(0, 1fr); }
+  .test__steps { margin-top: var(--space-xl); }
 }
 @media (min-width: 700px) and (max-width: 1099px) { .test__steps { grid-template-columns: repeat(3, 1fr); } }

@@ -1,0 +1,36 @@
+.cycle { height: calc(100svh + 1100px); }
+.cycle__view { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: 7fr 5fr; align-items: center; gap: var(--space-2xl); padding-top: var(--nav-h); }
+.cycle__say { max-width: none; color: var(--color-ink); font-size: min(clamp(2rem, 0.9rem + 3.5vw, 4.25rem), 9.5svh); font-weight: 600; letter-spacing: -0.04em; line-height: 1.16; }
+.cycle__phrase { display: block; }
+.cycle__phrase > span { display: inline-block; white-space: pre; }
+/* The bug is underlined the way an editor marks a mistake, until it is fixed. */
+.cycle__phrase:nth-child(2) > span { text-decoration: underline wavy var(--orange) 0.055em; text-underline-offset: 0.16em; text-decoration-skip-ink: none; }
+.cycle[data-phase='4'] .cycle__phrase:nth-child(2) > span { text-decoration: underline solid var(--color-accent) 0.07em; }
+
+.cycle__shape { width: min(100%, 62svh); justify-self: center; overflow: visible; will-change: transform; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cycle__turn, .cycle__bug { transform-box: view-box; transform-origin: 200px 200px; }
+.cycle__form { fill: var(--color-ink); stroke: var(--color-ink); stroke-width: 0; transition: fill 0.35s, stroke-width 0.35s; }
+.cycle__handle { stroke: var(--color-ink); stroke-width: 26; opacity: 0; translate: -40px -40px; transition: opacity 0.25s, translate 0.5s var(--ease-out); }
+.cycle__tape, .cycle__lines { stroke: var(--color-paper); stroke-width: 12; transition: opacity 0.3s, stroke-dashoffset 0.8s 0.15s var(--ease-out); }
+.cycle__lines { stroke: color-mix(in oklab, var(--color-ink) 26%, transparent); stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.cycle__bug { opacity: 0; scale: 0.3; transition: opacity 0.25s, scale 0.6s var(--spring), translate 0.6s var(--ease-out); } .cycle__bug circle { fill: var(--orange); } .cycle__bug path { stroke: var(--navy); stroke-width: 30; }
+.cycle__tick { stroke: var(--white); stroke-width: 28; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: opacity 0.1s, stroke-dashoffset 0.6s 0.15s var(--ease-out); }
+
+.cycle:not([data-phase='0']) .cycle__tape { opacity: 0; }
+.cycle[data-phase='1'] .cycle__form { fill: var(--orange); }
+.cycle[data-phase='1'] .cycle__bug { opacity: 1; scale: 1; }
+.cycle:is([data-phase='2'], [data-phase='3']) .cycle__form { fill: var(--color-paper-hi); stroke-width: 18; }
+.cycle[data-phase='2'] .cycle__handle { opacity: 1; translate: 0; }
+.cycle[data-phase='2'] .cycle__bug { opacity: 1; scale: 0.56; }
+.cycle[data-phase='3'] .cycle__form { stroke-width: 6; }
+.cycle[data-phase='3'] .cycle__bug { opacity: 1; scale: 0.3; translate: -56px -72px; }
+.cycle[data-phase='3'] .cycle__lines { opacity: 1; stroke-dashoffset: 0; }
+.cycle[data-phase='4'] .cycle__form { fill: var(--color-accent); }
+.cycle[data-phase='4'] .cycle__tick { opacity: 1; stroke-dashoffset: 0; }
+
+@media (max-width: 959px) {
+  .cycle__view { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; gap: var(--space-xl); }
+  .cycle__shape { order: -1; width: min(66vw, 36svh); }
+}
+/* Without motion it is a sentence beside a pass. */
+@media (prefers-reduced-motion: reduce) { .cycle { height: auto; } .cycle__view { position: static; height: auto; } }

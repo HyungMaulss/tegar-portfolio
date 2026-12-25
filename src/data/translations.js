@@ -251,6 +251,7 @@ export const translations = {
         site: {
             status: 'Open to QA roles in Jakarta',
             intro: 'Quality Assurance Engineer in Jakarta.',
+            cycle: ['Almost every release', 'has a bug in it.', 'I find it,', 'I report it,', 'and I make sure it is fixed.'],
             work: 'Work experience',
             projects: 'Selected projects',
             usedIn: 'Used in',
@@ -586,6 +587,7 @@ export const translations = {
         site: {
             status: 'Terbuka untuk posisi QA di Jakarta',
             intro: 'Quality Assurance Engineer di Jakarta.',
+            cycle: ['Hampir setiap rilis', 'punya bug.', 'Saya temukan,', 'saya laporkan,', 'lalu saya pastikan beres.'],
             work: 'Pengalaman kerja',
             projects: 'Proyek pilihan',
             usedIn: 'Dipakai di',

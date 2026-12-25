@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef } from 'react';
 
-// Display text that makes an entrance when it comes into view. `how`: scan, cross or break; words rise without one.
+// Display text that makes an entrance when it comes into view. `how`: scan or cross; words rise without one.
 export default function Rise({ text, how }) {
     const ref = useRef(null);
 

@@ -3,6 +3,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { profile } from '../data/profile';
 import { contrast, offset, read } from '../lib/checks';
 import { hold, release, still } from '../lib/frame';
+import { part } from '../lib/progress';
+import { place, useScene } from '../lib/scroll';
 import { Download, Tick } from './Icons';
 import './Hero.css';
 
@@ -66,6 +68,9 @@ export default function Hero() {
     const [run, setRun] = useState('run'); // run | broken | pass
     const [rows, setRows] = useState({}); // part: { state: look | bug | ok, bug, fixed }
     const [sum, setSum] = useState(null); // { found, left, seconds }
+
+    const facts = useRef(null);
+    useScene(facts, 1, 0.76, (p, el) => [...el.children].forEach((fact, i) => { const q = part(p, i * 0.19, 0.4); place(fact, q < 1 ? `translateY(${(1 - q) * 48}px)` : '', q); }));
 
     const words = useRef(null); // the current language, also in the middle of a run
     const say = ([bug, n]) => x.bugs[bug].replace('{n}', n.toLocaleString(language, { maximumFractionDigits: n < 5 ? 1 : 0 }));
@@ -195,7 +200,7 @@ export default function Hero() {
             </section>
 
             {/* The four facts a recruiter scans for, right under the first screen. */}
-            <dl className="container facts" aria-label={t.factsLabel}>
+            <dl ref={facts} className="container facts" aria-label={t.factsLabel}>
                 {t.facts.map(([label, value]) => (
                     <div key={label} data-point="" data-shape="under" data-pad="10"><dt>{label}</dt><dd>{value.replaceAll(' · ', ', ')}</dd></div>
                 ))}

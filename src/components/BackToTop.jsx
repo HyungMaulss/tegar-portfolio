@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { onScroll } from '../lib/scroll';
 import { ArrowUp } from './Icons';
 
 // Appears when the reader heads back up, or reaches the end, so it never covers what they are reading. Sits above the "Ask about Tegar" launcher.
@@ -9,14 +10,12 @@ export default function BackToTop() {
 
     useEffect(() => {
         let last = window.scrollY;
-        const onScroll = () => {
+        return onScroll(() => {
             const y = window.scrollY, end = y + window.innerHeight > document.documentElement.scrollHeight - 320;
             if (Math.abs(y - last) < 6 && !end) return;
             setOn(y > 600 && (y < last || end));
             last = y;
-        };
-        window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
+        });
     }, []);
 
     // Focus moves first: this button hides on the way up, and Chrome stops a smooth scroll when the focused element vanishes.

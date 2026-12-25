@@ -5,6 +5,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import Frame from './components/Frame';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Cycle from './components/Cycle';
 import Experience from './components/Experience';
 import Approach from './components/Approach';
 import Projects from './components/Projects';
@@ -25,6 +26,7 @@ function HomePage({ read, onRead }) {
       <div className="page">
         <main id="main">
           <Hero />
+          <Cycle />
           <Experience />
           <Approach />
           <Projects />

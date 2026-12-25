@@ -29,9 +29,12 @@ src/
     chatbot.test.js  intent + off-topic refusal tests
     checks.js        the tests the page runs on itself: contrast, tilt, spelling (+ checks.test.js)
     frame.js         the inspection frame that follows the opening test, the reader and the pointer; becomes a ring, box, line or magnifier
+    scroll.js        the one scroll listener: scenes that follow the reader, gliding to where the page is
+    progress.js      how far a scene is, and which part of it is due (+ progress.test.js)
     hover.js         tells button fills where the pointer came in
     spread.js        the page change that spreads from the pressed control (theme, language, code pages)
-  components/        one component + one CSS file per section (Logo.jsx is the traced brand logo)
+  components/        one component + one CSS file per section (Logo.jsx is the traced brand logo, Cycle.jsx the sentence that
+                     writes itself while its shape changes)
   context/           language provider (persists choice in localStorage)
   tokens.css         the four colour tones and everything mixed from them, spacing, type
   base.css index.css base styles, shared pieces
