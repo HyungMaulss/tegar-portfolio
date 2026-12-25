@@ -1,9 +1,12 @@
-.lang-switch { display: flex; }
-.lang-switch .toggle { min-width: 44px; height: 44px; border-radius: 12px; color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; transition: color var(--dur-short); }
-.lang-switch .toggle:hover { color: var(--color-ink); }
-.lang-switch .toggle[aria-pressed='true'] { color: var(--color-ink); text-decoration: underline 2.5px var(--color-accent); text-underline-offset: 6px; }
+/* Both languages are one button: the one in use is dark, and pointing at it shows the other way round. */
+.lang-switch { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 10px; border-radius: 12px; color: var(--color-muted); font-size: var(--text-sm); }
+.lang-switch span { transition: color var(--dur-short); }
+.lang-switch [data-on] { color: var(--color-ink); font-weight: 600; }
 .theme-toggle { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: var(--color-ink); }
-/* A sun with rays, or a moon. */
-.theme-toggle__icon { width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle, currentColor 5px, transparent 5.6px), repeating-conic-gradient(from -9deg, currentColor 0 18deg, transparent 18deg 45deg); -webkit-mask: radial-gradient(circle, #000 5.4px, transparent 5.8px 7px, #000 7.4px); mask: radial-gradient(circle, #000 5.4px, transparent 5.8px 7px, #000 7.4px); transition: transform var(--dur-short) var(--ease-out); }
-.theme-toggle__icon[data-theme='dark'] { background: currentColor; -webkit-mask: radial-gradient(circle 8.5px at 72% 28%, transparent 98%, #000); mask: radial-gradient(circle 8.5px at 72% 28%, transparent 98%, #000); }
-.theme-toggle:hover .theme-toggle__icon { transform: rotate(-22deg); }
+/* A disc that is half lit; the dark theme turns it over, and so does pointing at it. */
+.theme-toggle__icon { width: 18px; height: 18px; border: 2px solid; border-radius: 50%; background: linear-gradient(90deg, transparent 50%, currentColor 0); transition: transform 0.6s var(--ease-out); }
+.theme-toggle__icon[data-theme='dark'] { rotate: 180deg; }
+@media (hover: hover) {
+  .lang-switch:hover span { color: var(--color-ink); } .lang-switch:hover [data-on] { color: var(--color-muted); }
+  .theme-toggle:hover .theme-toggle__icon { transform: rotate(180deg); }
+}

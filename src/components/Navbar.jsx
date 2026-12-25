@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { ThemeToggle, LanguageSwitch } from './Toggles';
-import { Menu, Close, Tick } from './Icons';
 import { onScroll } from '../lib/scroll';
 import DownloadMenu from './DownloadMenu';
 import Logo from './Logo';
@@ -12,13 +11,18 @@ const LINKS = [
     'experience', 'approach', 'projects', 'about', 'contact',
 ];
 
-export default function Navbar({ read, onRead }) {
+export default function Navbar({ onRead }) {
     const { t } = useLanguage();
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [here, setHere] = useState('');
+    const [over, setOver] = useState('top');
 
-    useEffect(() => onScroll(() => setScrolled(window.scrollY > 64)), []);
+    // The bar takes the ground of what lies under its middle: the hero, the closing section or plain paper.
+    useEffect(() => onScroll(() => {
+        setScrolled(window.scrollY > 24);
+        setOver(['top', 'contact'].find((id) => { const { top, bottom } = document.getElementById(id).getBoundingClientRect(); return top < 38 && bottom > 38; }));
+    }), []);
 
     // Tells the reader which section they are in.
     useEffect(() => {
@@ -57,7 +61,7 @@ export default function Navbar({ read, onRead }) {
     const close = () => setOpen(false);
 
     return (
-        <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
+        <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`} data-over={over}>
             <nav className="nav__inner container" aria-label="Primary">
                 <a href="#top" className="nav__brand" aria-label={t.nav.home} onClick={close}>
                     <Logo variant="mark" title="" />
@@ -66,7 +70,7 @@ export default function Navbar({ read, onRead }) {
                 <div id="nav-menu" className="nav__menu">
                     <ul ref={links} className="nav__links" onPointerOver={(e) => e.pointerType === 'mouse' && slide(e.target.closest('a') || current())} onPointerLeave={() => slide(current())}>
                         {LINKS.map((id) => (
-                            <li key={id} data-state={read.includes(id) ? 'ok' : undefined}><a href={`#${id}`} className="nav__link" aria-current={here === id ? 'true' : undefined} onClick={close}><Tick />{t.nav[id]}</a></li>
+                            <li key={id}><a href={`#${id}`} className="nav__link" aria-current={here === id ? 'true' : undefined} onClick={close}>{t.nav[id]}</a></li>
                         ))}
                         <li ref={line} className="nav__line" aria-hidden="true" />
                     </ul>
@@ -77,19 +81,14 @@ export default function Navbar({ read, onRead }) {
                     </div>
                 </div>
 
-                <div className="nav__mobile">
-                    <DownloadMenu className="dl--short" />
-                    <button
-                        type="button"
-                        className="nav__toggle"
-                        aria-expanded={open}
-                        aria-controls="nav-menu"
-                        aria-label={open ? t.nav.close : t.nav.menu}
-                        onClick={() => setOpen((o) => !o)}
-                    >
-                        {open ? <Close /> : <Menu />}
-                    </button>
-                </div>
+                <button
+                    type="button"
+                    className="nav__toggle"
+                    aria-expanded={open}
+                    aria-controls="nav-menu"
+                    aria-label={open ? t.nav.close : t.nav.menu}
+                    onClick={() => setOpen((o) => !o)}
+                />
             </nav>
         </header>
     );

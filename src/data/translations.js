@@ -21,7 +21,7 @@ export const translations = {
             home: 'Tegar Maulana, back to top',
         },
         theme: { toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
-        lang: { label: 'Language' },
+        lang: { change: 'EN ID: ganti ke Bahasa Indonesia' },
         hero: {
             badge: 'Open to QA roles · Jakarta, Indonesia',
             hello: 'Hi, I\'m',
@@ -357,7 +357,7 @@ export const translations = {
             home: 'Tegar Maulana, kembali ke atas',
         },
         theme: { toDark: 'Ganti ke tema gelap', toLight: 'Ganti ke tema terang' },
-        lang: { label: 'Bahasa' },
+        lang: { change: 'EN ID: switch to English' },
         hero: {
             badge: 'Terbuka untuk posisi QA · Jakarta, Indonesia',
             hello: 'Halo, saya',

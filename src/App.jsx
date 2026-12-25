@@ -22,7 +22,7 @@ function HomePage({ read, onRead }) {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <Navbar read={read} onRead={onRead} />
+      <Navbar onRead={onRead} />
       <div className="page">
         <main id="main">
           <Hero />

@@ -25,18 +25,8 @@ export function ThemeToggle() {
 export function LanguageSwitch() {
     const { language, setLanguage, t } = useLanguage();
     return (
-        <div className="lang-switch" role="group" aria-label={t.lang.label}>
-            {['en', 'id'].map((code) => (
-                <button
-                    key={code}
-                    type="button"
-                    className="toggle"
-                    aria-pressed={language === code}
-                    onClick={(e) => code !== language && spread(e.currentTarget, () => setLanguage(code))}
-                >
-                    {code.toUpperCase()}
-                </button>
-            ))}
-        </div>
+        <button type="button" className="toggle lang-switch" aria-label={t.lang.change} onClick={(e) => spread(e.currentTarget, () => setLanguage(language === 'en' ? 'id' : 'en'))}>
+            {['en', 'id'].map((code) => <span key={code} data-on={language === code || undefined}>{code.toUpperCase()}</span>)}
+        </button>
     );
 }

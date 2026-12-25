@@ -5,7 +5,7 @@ import { Download } from './Icons';
 import './DownloadMenu.css';
 
 // Disclosure menu: CV, portfolio PDF and portfolio slides. Closes on outside click, Escape or a pick.
-export default function DownloadMenu({ className = '' }) {
+export default function DownloadMenu() {
     const { t } = useLanguage();
     const [open, setOpen] = useState(false);
     const id = useId();
@@ -13,7 +13,8 @@ export default function DownloadMenu({ className = '' }) {
 
     useEffect(() => {
         if (!open) return;
-        const onDown = (e) => { if (!ref.current?.contains(e.target)) setOpen(false); };
+        // In the phone menu the list pushes the buttons below it down: folding it on a touch would move them away from the finger.
+        const onDown = (e) => { if (!ref.current?.contains(e.target) && !e.target.closest('.nav.is-open')) setOpen(false); };
         const onKey = (e) => {
             if (e.key !== 'Escape') return;
             setOpen(false);
@@ -34,7 +35,7 @@ export default function DownloadMenu({ className = '' }) {
     ];
 
     return (
-        <div className={`dl ${className}`} ref={ref}>
+        <div className="dl" ref={ref}>
             <button type="button" className="btn dl__btn" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
                 {t.nav.download}<Download />
             </button>

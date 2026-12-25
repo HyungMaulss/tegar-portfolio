@@ -2,7 +2,7 @@
 .contact { position: relative; margin-top: var(--section-gap); padding: clamp(96px, 10vw, 148px) 0 var(--space-xl); color: var(--color-ink-2); }
 /* Only this is cut to a circle; the text on it is a layer that does not have to be redrawn. */
 .contact__ball { position: absolute; inset: 0; border-radius: 28px 28px 0 0; background: var(--color-close); will-change: transform; } .contact > .container { position: relative; }
-:root:not([data-theme='dark']) .contact { --color-ink: var(--white); --color-ink-2: color-mix(in oklab, var(--white) 86%, var(--navy)); --color-paper: var(--navy); --color-paper-hi: color-mix(in oklab, var(--navy) 84%, var(--white)); --color-rule: color-mix(in oklab, var(--navy) 66%, var(--white)); --color-focus: var(--white); }
+:root:not([data-theme='dark']) :is(.contact, .nav[data-over='contact']) { --color-ink: var(--white); --color-muted: color-mix(in oklab, var(--white) 72%, var(--navy)); --color-ink-2: color-mix(in oklab, var(--white) 86%, var(--navy)); --color-paper: var(--navy); --color-paper-hi: color-mix(in oklab, var(--navy) 84%, var(--white)); --color-rule: color-mix(in oklab, var(--navy) 66%, var(--white)); --color-focus: var(--white); }
 .contact__top { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2xl); }
 .contact__read { min-width: 260px; padding-top: 12px; } .contact__read ul { margin-top: 8px; } .contact__read .link { --under: transparent; gap: 12px; }
 .contact h2 { max-width: 17ch; font-size: clamp(2.25rem, 1rem + 4vw, 4.25rem); letter-spacing: -0.035em; }
