@@ -9,7 +9,7 @@ export default function Logo({ variant = "full", className = "", title = "Tegar 
     return (
         <svg className={`logo ${className}`} viewBox={VIEW[variant]} role={title ? "img" : undefined} aria-label={title || undefined} aria-hidden={title ? undefined : "true"} focusable="false">
             <path d={INK} fill="currentColor" />
-            <path className="logo__check" d={CHECK} />
+            <path d={CHECK} fill="currentColor" />
             {variant === "full" && <path d={RULE} fill="currentColor" opacity="0.35" />}
         </svg>
     );

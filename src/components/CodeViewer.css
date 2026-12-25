@@ -178,12 +178,14 @@
     border-right: 1px solid var(--line);
     user-select: none;
     /* same size and line-height as the code so numbers stay aligned */
+    font-family: var(--font-code);
     line-height: 1.65;
     font-size: 0.82rem;
     letter-spacing: 0;
 }
 
 .cv-code__src {
+    margin: 0;
     padding: 20px;
     font-family: var(--font-code);
     font-size: 0.82rem;

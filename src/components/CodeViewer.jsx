@@ -231,7 +231,7 @@ export default function CodeViewer({ codeType, onBack }) {
                 <div className="cv__viewport" data-inspect={`pre.${view}`}>
                     {view === 'code' && (
                         <div className="cv-code">
-                            <ol className="cv-code__nums mono" aria-hidden="true">
+                            <ol className="cv-code__nums" aria-hidden="true">
                                 {Array.from({ length: lineCount }, (_, i) => <li key={i}>{i + 1}</li>)}
                             </ol>
                             <pre className="cv-code__src"><code dangerouslySetInnerHTML={{ __html: html }} /></pre>

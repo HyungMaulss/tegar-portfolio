@@ -5,7 +5,6 @@
 .nav.is-scrolled .nav__inner::before, .nav.is-open .nav__inner::before { opacity: 1; }
 .nav__brand { display: flex; align-items: center; min-height: 44px; color: var(--color-ink); }
 .nav__brand .logo { width: 48px; height: 29px; }
-.nav__brand .logo__check { fill: var(--color-ink); }
 .nav__menu { display: flex; align-items: center; gap: var(--space-xl); }
 .nav__links { position: relative; display: flex; gap: 30px; }
 /* A section that has been read gets its tick, in the gap before its name. */
