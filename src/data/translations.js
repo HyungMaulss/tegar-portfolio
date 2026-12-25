@@ -73,7 +73,7 @@ export const translations = {
                 {
                     role: 'IT Support',
                     company: 'PT. SanQua Multi International',
-                    date: 'Aug 2024 to Feb 2025',
+                    date: 'Nov 2024 to Feb 2025',
                     location: 'Bogor',
                     summary: 'Kept hardware, software, network, CCTV and Active Directory running for the whole office.',
                     tags: ['Networking', 'Active Directory', 'CCTV', 'Troubleshooting'],
@@ -81,7 +81,7 @@ export const translations = {
                 {
                     role: 'Software QA Intern',
                     company: 'Evermos',
-                    date: 'May 2024 to Jun 2024',
+                    date: 'Feb 2024',
                     location: 'Remote',
                     summary: 'Read SRS documents, wrote test scenarios, ran API tests with K6 and reported bugs with clear steps.',
                     tags: ['K6', 'API Testing', 'Performance Testing', 'HTML Reports'],
@@ -89,7 +89,7 @@ export const translations = {
                 {
                     role: 'Cloud Computing Cohort',
                     company: 'Bangkit Academy',
-                    date: 'Feb 2023 to Jul 2023',
+                    date: 'Aug 2023 to Jan 2024',
                     location: 'Hybrid',
                     summary: 'Learned GCP and backend development, then built and deployed a web app with a team.',
                     tags: ['Cloud', 'API Development', 'Database', 'Golang'],
@@ -408,7 +408,7 @@ export const translations = {
                 {
                     role: 'IT Support',
                     company: 'PT. SanQua Multi International',
-                    date: 'Agu 2024 sampai Feb 2025',
+                    date: 'Nov 2024 sampai Feb 2025',
                     location: 'Bogor',
                     summary: 'Menjaga hardware, software, jaringan, CCTV, dan Active Directory tetap berjalan untuk seluruh kantor.',
                     tags: ['Networking', 'Active Directory', 'CCTV', 'Troubleshooting'],
@@ -416,7 +416,7 @@ export const translations = {
                 {
                     role: 'Software QA Intern',
                     company: 'Evermos',
-                    date: 'Mei 2024 sampai Jun 2024',
+                    date: 'Feb 2024',
                     location: 'Remote',
                     summary: 'Membaca dokumen SRS, menulis skenario uji, menguji API dengan K6, dan melaporkan bug dengan langkah yang jelas.',
                     tags: ['K6', 'API Testing', 'Performance Testing', 'HTML Reports'],
@@ -424,7 +424,7 @@ export const translations = {
                 {
                     role: 'Cloud Computing Cohort',
                     company: 'Bangkit Academy',
-                    date: 'Feb 2023 sampai Jul 2023',
+                    date: 'Agu 2023 sampai Jan 2024',
                     location: 'Hybrid',
                     summary: 'Belajar GCP dan pengembangan backend, lalu membangun dan men-deploy aplikasi web bersama tim.',
                     tags: ['Cloud', 'API Development', 'Database', 'Golang'],
