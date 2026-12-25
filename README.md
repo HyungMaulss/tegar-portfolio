@@ -14,8 +14,7 @@ React 19 + Vite. The page opens with bugs in it, tests itself, and fixes them. F
 | `npm run build` | Production build into `dist/` |
 | `npm test` | Chatbot intents and the page's own checks (Node built-in test runner, no extra deps) |
 | `npm run lint` | ESLint |
-| `npm run resume` | Rebuild `public/Tegar-Maulana-Portfolio.pptx` (7 slides, Morph transitions) from `src/data/`. Run it after changing portfolio content |
-| `npm run resume:pdf` | Export that deck to `public/Tegar-Maulana-Portfolio.pdf` (Windows with PowerPoint installed). Run it after `npm run resume` |
+| `npm run resume` | Rebuild the portfolio deck in `public/` from `src/data/`: the PPT (9 slides, Morph transitions) and the PDF (needs Edge or Chrome, and the internet for the font). Run it after changing portfolio content |
 
 ## Where things live
 
