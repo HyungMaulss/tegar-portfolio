@@ -111,6 +111,7 @@
 /* The page comes in behind the splash. */
 .nav, .hero__in > *, .facts { transition: opacity 0.45s; }
 html:not(.is-open) :is(.nav, .hero__in > *, .facts) { opacity: 0; }
+.nav { transition: opacity 0.45s, translate 0.9s var(--ease-out); } html:not(.is-open) .nav { translate: 0 -72px; }
 
 /* Theme and language spread over the page from the button that was pressed. */
 ::view-transition-old(root) { animation: none; }

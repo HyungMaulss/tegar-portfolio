@@ -1,10 +1,6 @@
-/* No box of its own: the bar takes the ground of the section under it, and the page fades out beneath it. */
-.nav { --bar: var(--color-paper); position: fixed; inset: 0 0 auto; z-index: var(--z-sticky-nav); color: var(--color-ink); }
-.nav[data-over='top'] { --bar: var(--color-field); } .nav[data-over='contact'] { --bar: var(--color-close); }
-:root:has(.hero[data-run='pass']) .nav[data-over='top'] { --bar: var(--color-field-ok); } :root:has(.hero[data-run='broken']) .nav[data-over='top'] { --bar: var(--color-field-bug); }
-.nav::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--bar); -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); opacity: 0; transition: opacity var(--dur-short), background-color var(--dur-short); }
-.nav:is(.is-scrolled, .is-open)::before { opacity: 1; }
-.nav__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0 var(--space-xl); min-height: var(--nav-h); }
+/* One bar that floats: 10px of page above it, 56px of bar, 10px below it, which is --nav-h. */
+.nav { position: fixed; inset: 10px 0 auto; z-index: var(--z-sticky-nav); pointer-events: none; }
+.nav__inner { width: min(100% - 48px, 1080px); min-height: calc(var(--nav-h) - 20px); margin-inline: auto; padding: 0 20px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0 var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper-hi); color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-sheet); pointer-events: auto; }
 .nav__brand { justify-self: start; display: flex; align-items: center; min-height: 44px; color: var(--color-ink); }
 .nav__brand .logo { width: 44px; height: 27px; }
 .nav__menu { display: contents; }
@@ -15,15 +11,14 @@
 .nav__toggle { display: none; }
 @media (min-width: 960px) {
   .nav__tools { justify-self: end; }
+  .nav__menu .dl__menu { top: calc(100% + 16px); right: -20px; }
   .nav__link { background: none; color: var(--color-muted); transition: color var(--dur-short); }
   .nav__link:is(:hover, :focus-visible, [aria-current]) { color: var(--color-ink); }
 }
 @media (max-width: 959px) {
-  .nav { transition: opacity 0.45s, box-shadow var(--dur-short); }
-  .nav.is-open { border-radius: 0 0 28px 28px; box-shadow: var(--shadow-sheet); }
-  .nav.is-open::before { -webkit-mask: none; mask: none; }
-  .nav__inner { grid-template: var(--nav-h) auto / 1fr auto; }
-  .nav.is-open .nav__inner { max-height: 100dvh; overflow-y: auto; }
+  .nav__inner { width: calc(100% - 24px); grid-template: calc(var(--nav-h) - 20px) auto / 1fr auto; }
+  /* The bar unfolds into the menu. */
+  .nav.is-open .nav__inner { max-height: calc(100dvh - 20px); overflow-y: auto; animation: nav-unfold 0.55s var(--ease-out); }
   /* Two lines that cross when the menu is open. */
   .nav__toggle { width: 48px; height: 48px; margin-right: -12px; display: grid; place-items: center; border-radius: var(--radius-ctl); color: var(--color-ink); }
   .nav__toggle::before, .nav__toggle::after { content: ""; grid-area: 1 / 1; width: 24px; height: 2px; border-radius: 2px; background: currentColor; translate: 0 -4px; transition: translate 0.4s var(--ease-out), rotate 0.4s var(--ease-out); }
@@ -43,4 +38,5 @@
   .nav__menu .dl__btn { margin-left: -14px; }
   .nav__menu .dl__menu { position: static; min-width: 0; padding: 0 0 var(--space-xs); background: none; box-shadow: none; }
 }
+@keyframes nav-unfold { from { clip-path: inset(-40px -40px calc(100% - 56px)); } to { clip-path: inset(-40px); } }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-10px); } }

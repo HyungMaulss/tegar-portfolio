@@ -34,7 +34,7 @@ function Sheet({ item, index }) {
     const ref = useRef(null);
     const { live, code, shot } = projectLinks[item.id];
     const to = live || code;
-    const img = <span className="shot__scan"><img src={shot} alt="" width="1000" height="625" loading={index ? 'lazy' : undefined} /></span>;
+    const img = <span className="shot__scan"><img src={shot} alt="" width="1440" height="900" decoding="async" loading={index ? 'lazy' : undefined} /></span>;
 
     useScene(ref, 1, 0.22, (p, el) => {
         const scan = el.querySelector('.shot__scan'), k = Math.min(1, Math.max(0.02, (p - 0.2) / 0.75));
